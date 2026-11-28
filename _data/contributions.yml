@@ -16,6 +16,14 @@
 #   repo, pr, title, url, state, date, category, ownership
 
 contributions:
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 49
+    title: "Content: Bike vim keybindings is listed in the extensions registry"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/49"
+    state: merged
+    date: 2026-11-28
+    category: portfolio
+    ownership: own
   - repo: "bike-outliner/extensions-registry"
     pr: 4
     title: "Add vim-keybindings v0.1.0"
