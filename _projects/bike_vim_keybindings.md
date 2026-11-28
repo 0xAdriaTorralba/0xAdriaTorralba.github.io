@@ -13,7 +13,7 @@ tags: [bike, macos, typescript, tooling]
 
 - Source code: [0xAdriaTorralba/bike-vim-keybindings](https://github.com/0xAdriaTorralba/bike-vim-keybindings) (MIT licence).
 - First release: [v0.1.0](https://github.com/0xAdriaTorralba/bike-vim-keybindings/releases/tag/vim-keybindings-v0.1.0), 10 Nov 2026. Built for Bike 2 (build 293, extension API 0.64.0).
-- Submitted to the Bike extensions registry in [bike-outliner/extensions-registry#4](https://github.com/bike-outliner/extensions-registry/pull/4), under review.
+- Listed in the Bike extensions registry since 13 Nov 2026 ([bike-outliner/extensions-registry#4](https://github.com/bike-outliner/extensions-registry/pull/4)). To install it, open Bike › Extensions Explorer › Browse.
 
 ## What it does
 
