@@ -16,6 +16,38 @@
 #   repo, pr, title, url, state, date, category, ownership
 
 contributions:
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 4
+    title: "Installable web app with offline start ([30])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/4"
+    state: merged
+    date: 2026-12-06
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 3
+    title: "Share a view by URL ([21])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/3"
+    state: merged
+    date: 2026-12-06
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 2
+    title: "release-webgl.sh: keep the exact file-name case on gh-pages"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/2"
+    state: merged
+    date: 2026-12-06
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 1
+    title: "Untrack Library and binaries; Unity-free CI checks and local release script"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/1"
+    state: merged
+    date: 2026-12-06
+    category: tooling
+    ownership: external
   - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
     pr: 49
     title: "Content: Bike vim keybindings is listed in the extensions registry"
