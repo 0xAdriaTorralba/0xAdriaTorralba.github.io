@@ -16,6 +16,14 @@
 #   repo, pr, title, url, state, date, category, ownership
 
 contributions:
+  - repo: "raycast/extensions"
+    pr: 33394
+    title: "Add hyperduck-history extension"
+    url: "https://github.com/raycast/extensions/pull/33394"
+    state: merged
+    date: 2026-12-10
+    category: tooling
+    ownership: external
   - repo: "0xAdriaTorralba/YAFE"
     pr: 4
     title: "Installable web app with offline start ([30])"
@@ -783,14 +791,6 @@ contributions:
     state: merged
     date: 2021-03-02
     category: academic
-    ownership: external
-  - repo: "raycast/extensions"
-    pr: 33394
-    title: "Add hyperduck-history extension"
-    url: "https://github.com/raycast/extensions/pull/33394"
-    state: open
-    date: 2026-11-10
-    category: tooling
     ownership: external
   - repo: "0xAdriaTorralba/openzeppelin-contracts"
     pr: 2
