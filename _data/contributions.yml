@@ -17,6 +17,62 @@
 
 contributions:
   - repo: "0xAdriaTorralba/YAFE"
+    pr: 12
+    title: "Toolkit shell M4.1: G2 preparation (default still off)"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/12"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 11
+    title: "New UI, milestone 4: help, live palette preview, haptics ([43])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/11"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 10
+    title: "New UI, milestone 3: library, palette editor, export flow ([43])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/10"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 9
+    title: "New UI, milestone 2: full-bleed views, bespoke controls, welcome ([43])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/9"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 8
+    title: "New UI, milestone 1: UI Toolkit shell behind ui=tk ([43])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/8"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 7
+    title: "iOS and iPadOS app, simulator-verified ([28])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/7"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 6
+    title: "Unity 6000.7.0f1 LTS migration ([36])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/6"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
     pr: 5
     title: "Night batch: export, progressive render, Buddhabrot, bookmarks, palettes, UI redesign, GPU seed fix"
     url: "https://github.com/0xAdriaTorralba/YAFE/pull/5"
@@ -799,6 +855,14 @@ contributions:
     state: merged
     date: 2021-03-02
     category: academic
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35000
+    title: "Update hyperduck-history extension"
+    url: "https://github.com/raycast/extensions/pull/35000"
+    state: open
+    date: 2026-12-12
+    category: tooling
     ownership: external
   - repo: "0xAdriaTorralba/openzeppelin-contracts"
     pr: 2
