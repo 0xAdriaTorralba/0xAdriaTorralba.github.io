@@ -16,6 +16,54 @@
 #   repo, pr, title, url, state, date, category, ownership
 
 contributions:
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 20
+    title: "Orbit of the Julia view on the 2D CPU and GPU pages"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/20"
+    state: merged
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 19
+    title: "Remove the uGUI interface: the UI Toolkit shell is the only interface"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/19"
+    state: merged
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 18
+    title: "Shell: pan and zoom with the mouse and trackpad on desktop"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/18"
+    state: merged
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 17
+    title: "GPU 2D: widest zoom 4.5, a margin around the whole set"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/17"
+    state: merged
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 16
+    title: "Gate G2: the UI Toolkit shell is the default interface"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/16"
+    state: merged
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 15
+    title: "GPU 2D: zoom out until the whole Mandelbrot set is on screen"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/15"
+    state: merged
+    date: 2026-12-14
+    category: tooling
+    ownership: external
   - repo: "raycast/extensions"
     pr: 35000
     title: "Update hyperduck-history extension"
@@ -879,6 +927,102 @@ contributions:
     state: merged
     date: 2021-03-02
     category: academic
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35176
+    title: "[Speedtest] Add Last Speed Test widget"
+    url: "https://github.com/raycast/extensions/pull/35176"
+    state: open
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35175
+    title: "[Downloads Manager] Add Latest Downloads widget"
+    url: "https://github.com/raycast/extensions/pull/35175"
+    state: open
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35174
+    title: "[Network Drive] Add Network Drives widget"
+    url: "https://github.com/raycast/extensions/pull/35174"
+    state: open
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35173
+    title: "[Single Disk Eject] Add Mounted Disks widget"
+    url: "https://github.com/raycast/extensions/pull/35173"
+    state: open
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35172
+    title: "[Display Modes] Add Displays widget"
+    url: "https://github.com/raycast/extensions/pull/35172"
+    state: open
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35163
+    title: "[Wi-Fi] Add Wi-Fi widget"
+    url: "https://github.com/raycast/extensions/pull/35163"
+    state: open
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35162
+    title: "[Brew] Add Homebrew widget"
+    url: "https://github.com/raycast/extensions/pull/35162"
+    state: open
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35161
+    title: "[Hue] Add Hue Rooms and Zones widget"
+    url: "https://github.com/raycast/extensions/pull/35161"
+    state: open
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35160
+    title: "[Ethereum Gas Tracker] Fix gas price with Etherscan API V2"
+    url: "https://github.com/raycast/extensions/pull/35160"
+    state: open
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35158
+    title: "[Ethereum Gas Tracker] Add Gas Price widget"
+    url: "https://github.com/raycast/extensions/pull/35158"
+    state: open
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35156
+    title: "[Toothpick] Add Bluetooth Devices widget"
+    url: "https://github.com/raycast/extensions/pull/35156"
+    state: open
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35155
+    title: "[Fan Control] Add Fans widget"
+    url: "https://github.com/raycast/extensions/pull/35155"
+    state: open
+    date: 2026-12-14
+    category: tooling
     ownership: external
   - repo: "0xAdriaTorralba/openzeppelin-contracts"
     pr: 2
