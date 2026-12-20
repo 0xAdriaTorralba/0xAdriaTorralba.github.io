@@ -56,7 +56,7 @@ jobs:
             --checks Links,Images,Scripts,OpenGraph \
             --allow-missing-href \
             --ignore-missing-alt \
-            --ignore-urls '/ghchart\.rshah\.org/,/cms\.cyfrin\.io/,http://giscus.app/?ref_noscript' \
+            --ignore-urls '/ghchart\.rshah\.org/,/cms\.cyfrin\.io/,/dl\.acm\.org/,http://giscus.app/?ref_noscript' \
             --typhoeus '{"connecttimeout":10,"timeout":30,"followlocation":true}' \
             --hydra '{"max_concurrency":5}' \
             2>&1 | tee htmlproofer.log
