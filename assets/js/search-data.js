@@ -287,6 +287,13 @@ ninja.data = [{
           window.open("https://orcid.org/0000-0002-1889-3404", "_blank");
         },
       },{
+        id: 'social-wos_researcher_id',
+        title: 'Wos_researcher_id',
+        section: 'Socials',
+        handler: () => {
+          window.open("", "_blank");
+        },
+      },{
         id: 'social-x',
         title: 'X',
         section: 'Socials',
