@@ -120,6 +120,12 @@ ninja.data = [{
           section: "News",},{id: "news-i-released-vim-keybindings-for-bike-v0-1-0-an-open-source-extension-that-brings-vim-style-modal-editing-to-the-bike-outliner-on-macos-keyboard",
           title: 'I released Vim Keybindings for Bike v0.1.0, an open-source extension that brings Vim-style...',
           description: "",
+          section: "News",},{id: "news-eleven-of-my-widgets-for-raycast-store-extensions-were-merged-among-them-fan-control-brew-wi-fi-hue-display-modes-and-speedtest-plus-a-fix-that-brings-back-the-gas-price-in-ethereum-gas-tracker-the-full-list-is-on-my-raycast-extensions-page-bar-chart",
+          title: 'Eleven of my widgets for Raycast Store extensions were merged, among them Fan...',
+          description: "",
+          section: "News",},{id: "news-my-bike-sharing-extension-is-now-in-the-raycast-store-live-bikes-e-bikes-and-free-docks-at-bike-share-stations-in-more-than-700-cities-with-widgets-and-a-menu-bar-count-more-on-its-project-page-bike",
+          title: 'My Bike Sharing extension is now in the Raycast Store: live bikes, e-bikes...',
+          description: "",
           section: "News",},{id: "projects-pedal",
           title: 'Pedal',
           description: "Native iOS, watchOS and WidgetKit app for real-time bike and dock availability at bike-share stations worldwide, powered by the CityBikes API. In development.",
@@ -150,14 +156,14 @@ ninja.data = [{
           description: "Final double BSc project about visualisation of fractals made with Unity3D.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/fractal_explorer/";
-            },},{id: "projects-pedal-for-raycast",
-          title: 'Pedal for Raycast',
-          description: "Raycast extension to check real-time availability of bikes and e-bikes at bike-sharing stations across hundreds of cities worldwide. In development.",
+            },},{id: "projects-bike-sharing-for-raycast",
+          title: 'Bike Sharing for Raycast',
+          description: "Raycast extension with live bikes, e-bikes and free docks at bike-share stations in more than 700 cities, with favorite groups, widgets and a menu-bar count. Published in the Raycast Store.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/raycast_bicing/";
             },},{id: "projects-raycast-extensions",
           title: 'Raycast extensions',
-          description: "A collection of Raycast extensions for my own macOS workflow: menu-bar visibility modes, popular-times forecasts, natural-language timezone conversion, bike-share availability and more, plus merged contributions to the Toggle Menu Bar and Fan Control extensions in the Raycast Store. In development.",
+          description: "A collection of Raycast extensions for my own macOS workflow, two of them published in the Raycast Store (Bike Sharing and Hyperduck History), plus merged contributions to other Store extensions: Toggle Menu Bar, Fan Control and eleven widgets.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/raycast_extensions/";
             },},{id: "projects-the-sand-walker",
