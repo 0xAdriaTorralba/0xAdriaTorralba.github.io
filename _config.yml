@@ -97,6 +97,7 @@ quora_username: # your Quora username
 research_gate_profile: # your profile on ResearchGate
 scholar_userid: 0E-7eG8AAAAJ # your Google Scholar ID
 orcid_id: 0000-0002-1889-3404 # your ORCID ID
+wos_researcher_id: RMC-0780-2026 # your Web of Science ResearcherID (custom key, see _includes/social.liquid)
 scopus_id: # your profile on Scopus
 semanticscholar_id: # your Semantic Scholar ID
 spotify_id: # your spotify id
