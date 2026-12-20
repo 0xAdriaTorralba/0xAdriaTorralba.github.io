@@ -10,6 +10,13 @@
 #   url     — link to the role's official page (call for posters / committee page)
 #   notes   — optional extra context
 
+- type: journal
+  venue: "ACM Transactions on Modeling and Performance Evaluation of Computing Systems"
+  abbr: "ACM ToMPECS"
+  year: 2026
+  role: "Reviewer"
+  url: "https://dl.acm.org/journal/tompecs"
+
 - type: conference
   venue: "ACM Conference on Computer and Communications Security"
   abbr: "ACM CCS"
