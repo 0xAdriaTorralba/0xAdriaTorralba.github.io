@@ -17,6 +17,14 @@
 
 contributions:
   - repo: "raycast/extensions"
+    pr: 35467
+    title: "Add bike-sharing extension"
+    url: "https://github.com/raycast/extensions/pull/35467"
+    state: merged
+    date: 2026-12-20
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
     pr: 35163
     title: "[Wi-Fi] Add Wi-Fi widget"
     url: "https://github.com/raycast/extensions/pull/35163"
@@ -1065,11 +1073,11 @@ contributions:
     category: academic
     ownership: external
   - repo: "raycast/extensions"
-    pr: 35467
-    title: "Add bike-sharing extension"
-    url: "https://github.com/raycast/extensions/pull/35467"
+    pr: 35580
+    title: "Update hyperduck-history extension"
+    url: "https://github.com/raycast/extensions/pull/35580"
     state: open
-    date: 2026-12-18
+    date: 2026-12-19
     category: tooling
     ownership: external
   - repo: "0xAdriaTorralba/YAFE"
