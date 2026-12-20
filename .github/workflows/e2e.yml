@@ -39,13 +39,12 @@ concurrency:
 jobs:
   playwright:
     name: Playwright (chromium + webkit + firefox)
-    # Playwright 1.59 has no browser builds for Ubuntu 26.04 (ubuntu-latest).
-    # Move back to ubuntu-latest after upgrading @playwright/test.
-    runs-on: ubuntu-24.04
+    # Ubuntu 26.04 (ubuntu-latest) needs @playwright/test 1.61 or later.
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: false
 
@@ -61,7 +60,7 @@ jobs:
           pip3 install --upgrade nbconvert
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: "20"
           cache: "npm"
@@ -74,7 +73,7 @@ jobs:
 
       - name: Cache Playwright browsers
         id: playwright-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -100,7 +99,7 @@ jobs:
 
       - name: Upload Playwright report
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: playwright-report
           path: |
