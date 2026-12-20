@@ -12,7 +12,7 @@ tags: [swift, ios, watchos, widgetkit]
 > In development — no public release yet.
 > {: .block-warning }
 
-**Pedal** is a native iOS + watchOS + WidgetKit app for checking real-time bike availability at bike-share stations around the world. Powered by the public [CityBikes API](https://api.citybik.es/v2/networks), it supports every network CityBikes exposes — Barcelona's Bicing, Citi Bike, Vélib' and hundreds more — with per-network favorites, custom station names and location-aware sorting. It started as a port of my Raycast bike-share extension, [Pedal for Raycast](/projects/raycast_bicing/), one of my [Raycast extensions](/projects/raycast_extensions/).
+**Pedal** is a native iOS + watchOS + WidgetKit app for checking real-time bike availability at bike-share stations around the world. Powered by the public [CityBikes API](https://api.citybik.es/v2/networks), it supports every network CityBikes exposes — Barcelona's Bicing, Citi Bike, Vélib' and hundreds more — with per-network favorites, custom station names and location-aware sorting. It started as a port of my Raycast bike-share extension, now published as [Bike Sharing](/projects/raycast_bicing/), one of my [Raycast extensions](/projects/raycast_extensions/).
 
 ## Features
 

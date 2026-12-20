@@ -19,7 +19,9 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     env:
-      SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL || 'https://sepolia.gateway.tenderly.co' }}
+      # Optional. When unset, the script reads logs from the Blockscout
+      # Sepolia API; public JSON-RPC gateways cap eth_getLogs ranges.
+      SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL }}
 
     steps:
       - name: Mint App installation token
