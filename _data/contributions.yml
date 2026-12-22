@@ -16,6 +16,14 @@
 #   repo, pr, title, url, state, date, category, ownership
 
 contributions:
+  - repo: "raycast/extensions"
+    pr: 35728
+    title: "Update hyperduck-history extension: turn on history from the command"
+    url: "https://github.com/raycast/extensions/pull/35728"
+    state: merged
+    date: 2026-12-22
+    category: tooling
+    ownership: external
   - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
     pr: 59
     title: "ci: move actions to Node.js 24 and run e2e on ubuntu-latest again"
