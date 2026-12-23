@@ -16,6 +16,78 @@
 #   repo, pr, title, url, state, date, category, ownership
 
 contributions:
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 35
+    title: "Video export: zoom, Julia constant, Mandelbulb power"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/35"
+    state: merged
+    date: 2026-12-23
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 34
+    title: "Accessibility: keyboard, visible focus, contrast, text size, screen reader"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/34"
+    state: merged
+    date: 2026-12-23
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 33
+    title: "Catalan, Spanish and English interface"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/33"
+    state: merged
+    date: 2026-12-23
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 32
+    title: "Draw a deep view only when it changes"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/32"
+    state: merged
+    date: 2026-12-23
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 31
+    title: "Deep zoom 5: measured frame times and the iOS simulator check in DESIGN.md"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/31"
+    state: merged
+    date: 2026-12-22
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 30
+    title: "Deep zoom 4: the GPU page takes 10 000 iterations"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/30"
+    state: merged
+    date: 2026-12-22
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 29
+    title: "Deep zoom 3: camera, links and bookmarks keep the digits of a deep view"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/29"
+    state: merged
+    date: 2026-12-22
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 28
+    title: "Deep zoom 2: perturbation path for the Mandelbrot set"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/28"
+    state: merged
+    date: 2026-12-22
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 27
+    title: "Deep zoom 1: design and fixed-point numbers"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/27"
+    state: merged
+    date: 2026-12-22
+    category: tooling
+    ownership: external
   - repo: "raycast/extensions"
     pr: 35728
     title: "Update hyperduck-history extension: turn on history from the command"
