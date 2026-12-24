@@ -17,6 +17,62 @@
 
 contributions:
   - repo: "0xAdriaTorralba/YAFE"
+    pr: 42
+    title: "A text keeps its last line at each display density; tests that do not depend on the time"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/42"
+    state: merged
+    date: 2026-12-24
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 41
+    title: "The iterations and the page of an opened bookmark become the settings; a test for a link without a colormap"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/41"
+    state: merged
+    date: 2026-12-24
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 40
+    title: "The Mandelbrot view shows in its small frame on a phone, and the four minor points of PR #39"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/40"
+    state: merged
+    date: 2026-12-24
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 39
+    title: "Legacy colours on the web with an Apple GPU, the colormap of a link as the setting, and the minor points of the Julia deep zoom"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/39"
+    state: merged
+    date: 2026-12-24
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 38
+    title: "Deep zoom of Julia sets with perturbation (to a view width of 1e-32)"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/38"
+    state: merged
+    date: 2026-12-23
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 37
+    title: "The palette and the options of a shared link are temporary until the user keeps them"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/37"
+    state: merged
+    date: 2026-12-23
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 36
+    title: "Stop a release with untracked files, and list the third-party binaries"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/36"
+    state: merged
+    date: 2026-12-23
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
     pr: 35
     title: "Video export: zoom, Julia constant, Mandelbulb power"
     url: "https://github.com/0xAdriaTorralba/YAFE/pull/35"
@@ -1192,6 +1248,14 @@ contributions:
     date: 2021-03-02
     category: academic
     ownership: external
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 60
+    title: "feat(pedal): add the Pedal app pages"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/60"
+    state: open
+    date: 2026-12-24
+    category: portfolio
+    ownership: own
   - repo: "raycast/extensions"
     pr: 35623
     title: "Add mailmate extension"
