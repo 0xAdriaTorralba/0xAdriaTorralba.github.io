@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Privacy policy for Pedal - City Bikes.">
+  <title>Pedal - City Bikes Privacy Policy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav aria-label="Pedal pages">
+    <a href="index.html">Pedal</a>
+    <a href="support.html">Support</a>
+    <a href="es/privacy-policy.html" lang="es" hreflang="es">Español</a>
+    <a href="ca/privacy-policy.html" lang="ca" hreflang="ca">Català</a>
+  </nav>
+
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 23 December 2026</p>
+
+    <p>
+      Pedal - City Bikes (“Pedal”) shows public bike-share station availability on iPhone,
+      Apple Watch, and widgets. Pedal has no account system, advertising, analytics, or
+      tracking SDKs, and its developer does not operate a data-collection server.
+    </p>
+
+    <h2>Location</h2>
+    <ul>
+      <li>Location access is optional and requires system permission.</li>
+      <li>Pedal uses location on your device to sort nearby stations, calculate distance, center maps, and populate nearby-station widgets.</li>
+      <li>Your most recent location may be cached in Pedal's private App Group so its widgets can update without opening the app.</li>
+      <li>Pedal does not add your location to CityBikes or bike-operator requests, send it to the developer, use it for advertising, or use it to track you.</li>
+    </ul>
+    <p>
+      You can revoke location access at any time in iOS Settings under Privacy &amp; Security
+      &gt; Location Services &gt; Pedal. Pedal remains usable without location, but nearby and
+      distance-based features will be limited.
+    </p>
+
+    <h2>Maps and place search</h2>
+    <p>
+      Maps and place search use Apple Maps. When you view a map or search for a street or place,
+      Apple receives the map area and the search text so that it can answer. Apple's own privacy
+      policy covers that service. “Directions” hands the coordinates of the station or bike to the
+      maps app you chose.
+    </p>
+    <p>
+      If you choose OpenStreetMap, the link also includes your exact current location, when it is
+      available, as the start of the route. The openstreetmap.org website then receives that
+      location, and its own privacy policy applies. Pedal does not add your location when you
+      choose Apple Maps or Google Maps. You can change the maps app in Pedal Settings.
+    </p>
+
+    <h2>CityBikes station data</h2>
+    <p>
+      Pedal requests public network and station information directly from the
+      <a href="https://api.citybik.es/v2/networks" rel="external noopener">CityBikes API</a>
+      over HTTPS. The request URL contains the selected public bike-network identifier; Pedal
+      does not add your location, favorites, custom names, or an advertising identifier.
+      Like any internet service, CityBikes receives network-level information needed to return
+      the request, such as an IP address. CityBikes is an independent service, and its handling
+      of service traffic is outside Pedal's control.
+    </p>
+
+    <h2>Free-floating bike data</h2>
+    <p>
+      Where an operator publishes an openly licensed feed for the selected city, Pedal also shows
+      free-floating bikes (bikes not docked at a station). Pedal downloads the operator's whole-city
+      public feed directly over HTTPS, at most about once a minute while the app is open and the
+      option is on. The request contains no location, favorites, custom names, or identifiers of
+      yours; requests to Entur, which publishes Norwegian feeds, carry the app's name
+      (<code>pedal-ios</code>) because Entur asks every client to identify itself. The operator
+      or publisher receives network-level information such as an IP address. Bike positions are
+      kept only in memory and are not saved, synchronized, or shared with widgets or the Watch.
+      You can turn the option off in Pedal Settings &gt; Map.
+    </p>
+    <p>
+      “Open in …” hands you to the operator's own app or website through the link the operator
+      publishes. Some of those links pass through the operator's link-tracking service (for
+      example, Voi links pass through Adjust), which then records that the link was opened.
+      Pedal does not add anything to these links.
+    </p>
+
+    <h2>Data stored on your devices</h2>
+    <ul>
+      <li>Pedal stores preferences, selected networks, favorite groups, and custom station names in its on-device container.</li>
+      <li>Its private App Group stores a station snapshot, update time, location snapshot, and display preferences for Pedal's own widgets.</li>
+      <li>WatchConnectivity transfers station data, favorites, custom names, network choices, display preferences, and favorite actions between Pedal and its companion Watch app.</li>
+      <li>Apple's system pasteboard is used only when you explicitly choose a Copy action.</li>
+    </ul>
+    <p>This information is not available to the developer and is not shared with unrelated apps.</p>
+
+    <h2>Optional iCloud synchronization</h2>
+    <p>
+      When iCloud Sync is on, favorite groups and custom station names are stored in your
+      private iCloud key-value store so they can synchronize across your devices. This feature
+      uses Apple's iCloud service and can be turned off in Pedal Settings. Pedal's developer
+      has no separate server or account through which to inspect that data.
+    </p>
+
+    <h2>Retention and deletion</h2>
+    <ul>
+      <li>Cached station and location snapshots are replaced as Pedal refreshes them.</li>
+      <li>Local preferences remain until you change them or remove Pedal from your devices.</li>
+      <li>You can delete favorite groups and custom names in the app. To propagate those deletions to iCloud, make the changes while iCloud Sync is on, then turn sync off if desired.</li>
+      <li>In Pedal Settings, <strong>Reset Pedal Data…</strong> deletes everything Pedal stores in one confirmed step: saved cities, favorite groups, custom station names, preferences, cached station and location snapshots, the data shared with Pedal's widgets, and the data mirrored on your paired Apple Watch (applied the next time the Watch connects). You can choose to reset this device only, which leaves iCloud data in place but turns iCloud Sync off, or to also delete Pedal's favorite groups and custom names from your private iCloud key-value store. The system location permission is unchanged; revoke it in iOS Settings if desired.</li>
+      <li>Removing Pedal and its companion components removes their local containers according to the operating system's data-management behavior.</li>
+    </ul>
+    <p>
+      Pedal has no developer-hosted account or server copy to delete. For help with a privacy
+      choice or data removal, see <a href="support.html">Support</a>.
+    </p>
+
+    <h2>What Pedal does not do</h2>
+    <ul>
+      <li>No user account, sign-in, name, email, or contact list collection.</li>
+      <li>No advertising, cross-app tracking, analytics, or sale of personal data.</li>
+      <li>No third-party SDKs that collect app usage or diagnostics for the developer.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>Pedal does not knowingly collect personal information from children or other users.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>Material changes will be reflected on this page and in the “Last updated” date.</p>
+
+    <h2>Contact</h2>
+    <p>
+      Privacy questions can be sent to
+      <a href="mailto:0xadriatorralba@proton.me">0xadriatorralba@proton.me</a>.
+    </p>
+  </main>
+
+  <footer>
+    Pedal is not affiliated with or endorsed by CityBikes, Bicing, Barcelona de Serveis
+    Municipals, or any other bike-share operator. Availability data is provided as-is.
+  </footer>
+</body>
+</html>

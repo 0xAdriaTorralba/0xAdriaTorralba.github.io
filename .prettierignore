@@ -18,3 +18,5 @@ Makefile
 Gemfile
 requirements-dev.txt
 .pytest_cache/
+# Copied as they are from the Pedal app repository
+pedal-ios/**
