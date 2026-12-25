@@ -17,6 +17,38 @@
 
 contributions:
   - repo: "0xAdriaTorralba/YAFE"
+    pr: 45
+    title: "Deep zoom skips the first iterations with a series"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/45"
+    state: merged
+    date: 2026-12-25
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 44
+    title: "The release keeps the Mac awake and reports sleep"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/44"
+    state: merged
+    date: 2026-12-25
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 60
+    title: "feat(pedal): add the Pedal app pages"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/60"
+    state: merged
+    date: 2026-12-25
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 43
+    title: "The screen stays on only for a video or for moving colours in front"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/43"
+    state: merged
+    date: 2026-12-24
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
     pr: 42
     title: "A text keeps its last line at each display density; tests that do not depend on the time"
     url: "https://github.com/0xAdriaTorralba/YAFE/pull/42"
@@ -1248,14 +1280,6 @@ contributions:
     date: 2021-03-02
     category: academic
     ownership: external
-  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
-    pr: 60
-    title: "feat(pedal): add the Pedal app pages"
-    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/60"
-    state: open
-    date: 2026-12-24
-    category: portfolio
-    ownership: own
   - repo: "raycast/extensions"
     pr: 35623
     title: "Add mailmate extension"
