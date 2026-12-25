@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Política de privacitat de Pedal - Bicis de ciutat.">
+  <title>Política de privacitat de Pedal - Bicis de ciutat</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav aria-label="Pàgines de Pedal">
+    <a href="index.html">Pedal</a>
+    <a href="support.html">Suport</a>
+    <a href="../privacy-policy.html" lang="en" hreflang="en">English</a>
+    <a href="../es/privacy-policy.html" lang="es" hreflang="es">Español</a>
+  </nav>
+
+  <main>
+    <h1>Política de privacitat</h1>
+    <p class="updated">Última actualització: 23 de desembre de 2026</p>
+
+    <p>
+      Pedal - Bicis de ciutat («Pedal») mostra la disponibilitat pública de les estacions de bicis
+      compartides a l’iPhone, l’iPad, l’Apple Watch i els ginys. Pedal no té comptes d’usuari,
+      publicitat, analítica ni SDK de rastreig, i el seu desenvolupador no té cap servidor de
+      recollida de dades.
+    </p>
+
+    <h2>Ubicació</h2>
+    <ul>
+      <li>L’accés a la ubicació és opcional i requereix el permís del sistema.</li>
+      <li>Pedal fa servir la ubicació al teu dispositiu per ordenar les estacions properes, calcular distàncies, centrar els mapes i mostrar els ginys d’estacions properes.</li>
+      <li>La teva ubicació més recent es pot desar a l’App Group privat de Pedal perquè els seus ginys s’actualitzin sense obrir l’app.</li>
+      <li>Pedal no afegeix la teva ubicació a les sol·licituds a CityBikes ni als operadors de bicis, no l’envia al desenvolupador, no la fa servir per a publicitat ni per rastrejar-te.</li>
+    </ul>
+    <p>
+      Pots retirar l’accés a la ubicació quan vulguis a Configuració d’iOS &gt; Privacitat i
+      seguretat &gt; Localització &gt; Pedal. Pedal continua funcionant sense ubicació, però amb
+      límits en les funcions de proximitat i distància.
+    </p>
+
+    <h2>Mapes i cerca de llocs</h2>
+    <p>
+      Els mapes i la cerca de llocs fan servir Mapes d’Apple. Quan mires un mapa o cerques un carrer
+      o un lloc, Apple rep la zona del mapa i el text de la cerca per poder respondre. El servei
+      d’Apple es regeix per la política de privacitat d’Apple. «Com anar-hi» envia les coordenades de
+      l’estació o de la bici a l’app de mapes que hagis triat.
+    </p>
+    <p>
+      Si tries OpenStreetMap, l’enllaç també inclou la teva ubicació actual exacta, quan està
+      disponible, com a inici de la ruta. El web openstreetmap.org rep llavors aquesta ubicació i
+      s’hi aplica la seva pròpia política de privacitat. Pedal no afegeix la teva ubicació quan tries
+      Mapes d’Apple o Google Maps. Pots canviar l’app de mapes a la configuració de Pedal.
+    </p>
+
+    <h2>Dades d’estacions de CityBikes</h2>
+    <p>
+      Pedal demana la informació pública de xarxes i estacions directament a l’<a href="https://api.citybik.es/v2/networks" rel="external noopener">API de CityBikes</a>
+      mitjançant HTTPS. L’URL de la sol·licitud conté l’identificador públic de la xarxa de bicis
+      seleccionada; Pedal no hi afegeix la teva ubicació, els teus preferits, els teus noms
+      personalitzats ni cap identificador publicitari. Com qualsevol servei d’internet, CityBikes rep
+      la informació de xarxa necessària per respondre, com ara l’adreça IP. CityBikes és un servei
+      independent i Pedal no controla com gestiona el seu trànsit.
+    </p>
+
+    <h2>Dades de bicis sense estació</h2>
+    <p>
+      Quan un operador publica dades amb llicència oberta per a la ciutat seleccionada, Pedal també
+      mostra bicis sense estació. Pedal baixa directament mitjançant HTTPS les dades públiques de
+      tota la ciutat, com a màxim un cop per minut aproximadament mentre l’app està oberta i l’opció
+      està activada. La sol·licitud no conté la teva ubicació, els teus preferits, els teus noms
+      personalitzats ni identificadors teus. Les sol·licituds a Entur, que publica les dades de
+      Noruega, inclouen el nom de l’app (<code>pedal-ios</code>) perquè Entur demana a tots els
+      clients que s’identifiquin. L’operador o l’entitat que publica les dades rep informació de
+      xarxa, com ara l’adreça IP. Les posicions de les bicis només es mantenen a la memòria: no es
+      desen, ni se sincronitzen, ni es comparteixen amb els ginys o el Watch. Pots desactivar
+      aquesta opció a la configuració de Pedal &gt; Mapa.
+    </p>
+    <p>
+      El botó «Obre…» d’una bici et porta a l’app o al web de l’operador amb l’enllaç que publica el
+      mateix operador. Alguns d’aquests enllaços passen pel servei de seguiment d’enllaços de
+      l’operador (per exemple, els de Voi passen per Adjust), que registra que l’enllaç s’ha obert.
+      Pedal no afegeix res a aquests enllaços.
+    </p>
+
+    <h2>Dades desades als teus dispositius</h2>
+    <ul>
+      <li>Pedal desa les preferències, les xarxes seleccionades, els grups de preferits i els noms personalitzats d’estacions al seu contenidor del dispositiu.</li>
+      <li>El seu App Group privat desa una còpia de les estacions, l’hora d’actualització, una ubicació i les preferències de visualització per als ginys de Pedal.</li>
+      <li>WatchConnectivity transfereix dades d’estacions, preferits, noms personalitzats, xarxes triades, preferències de visualització i accions sobre preferits entre Pedal i la seva app per al Watch.</li>
+      <li>El porta-retalls del sistema només es fa servir quan tries una acció de copiar.</li>
+    </ul>
+    <p>El desenvolupador no té accés a aquesta informació, i no es comparteix amb altres apps.</p>
+
+    <h2>Sincronització opcional amb iCloud</h2>
+    <p>
+      Quan «Sincronització amb iCloud» està activada, els grups de preferits i els noms
+      personalitzats d’estacions es desen al teu emmagatzematge privat d’iCloud per sincronitzar-se
+      entre els teus dispositius. Aquesta funció fa servir el servei iCloud d’Apple i es pot
+      desactivar a la configuració de Pedal. El desenvolupador de Pedal no té cap servidor ni compte
+      amb què consultar aquestes dades.
+    </p>
+
+    <h2>Conservació i eliminació</h2>
+    <ul>
+      <li>Les còpies d’estacions i d’ubicació se substitueixen quan Pedal les actualitza.</li>
+      <li>Les preferències locals es conserven fins que les canvies o elimines Pedal dels teus dispositius.</li>
+      <li>Pots eliminar grups de preferits i noms personalitzats a l’app. Perquè el canvi arribi a iCloud, fes-ho amb la sincronització activada i, si vols, desactiva-la després.</li>
+      <li>A la configuració de Pedal, <strong>Restableix les dades de Pedal…</strong> elimina en un sol pas, amb confirmació, tot el que desa Pedal: ciutats desades, grups de preferits, noms personalitzats, preferències, còpies d’estacions i ubicació, les dades compartides amb els ginys i les dades copiades al teu Apple Watch enllaçat (s’aplica la pròxima vegada que el Watch es connecta). Pots restablir només aquest dispositiu, cosa que conserva les dades d’iCloud però desactiva la sincronització, o eliminar també els grups de preferits i els noms personalitzats del teu emmagatzematge privat d’iCloud. El permís d’ubicació del sistema no canvia; el pots retirar a Configuració d’iOS.</li>
+      <li>En eliminar Pedal i els seus components se n’eliminen els contenidors locals, segons la gestió de dades del sistema operatiu.</li>
+    </ul>
+    <p>
+      Pedal no té comptes ni còpies en un servidor que calgui eliminar. Si necessites ajuda amb la
+      privacitat o amb l’eliminació de dades, consulta <a href="support.html">Suport</a>.
+    </p>
+
+    <h2>El que Pedal no fa</h2>
+    <ul>
+      <li>No recull comptes d’usuari, inicis de sessió, noms, correus electrònics ni contactes.</li>
+      <li>No inclou publicitat, rastreig entre apps ni analítica, i no ven dades personals.</li>
+      <li>No inclou SDK de tercers que recullin dades d’ús o diagnòstic per al desenvolupador.</li>
+    </ul>
+
+    <h2>Menors</h2>
+    <p>Pedal no recull conscientment informació personal de menors ni d’altres usuaris.</p>
+
+    <h2>Canvis en aquesta política</h2>
+    <p>Els canvis importants es reflectiran en aquesta pàgina i a la data d’«Última actualització».</p>
+
+    <h2>Contacte</h2>
+    <p>Pots enviar les teves preguntes sobre privacitat a <a href="mailto:0xadriatorralba@proton.me">0xadriatorralba@proton.me</a>.</p>
+  </main>
+
+  <footer>
+    Pedal no està afiliada a CityBikes, Bicing, Barcelona de Serveis Municipals ni a cap altre
+    operador de bicis compartides, ni té el seu suport. Les dades de disponibilitat s’ofereixen tal com són.
+  </footer>
+</body>
+</html>
