@@ -16,6 +16,46 @@
 #   repo, pr, title, url, state, date, category, ownership
 
 contributions:
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 62
+    title: "fix(ci): scan the Ethernaut logs in windows of 10000 blocks"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/62"
+    state: merged
+    date: 2026-12-26
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 61
+    title: "fix(ci): read Ethernaut logs from a keyless Sepolia RPC"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/61"
+    state: merged
+    date: 2026-12-26
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 48
+    title: "Tests: the 3D export test waits until the camera is still"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/48"
+    state: merged
+    date: 2026-12-25
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 47
+    title: "Tests: page change during a CPU render, and a kept label height in a closed panel"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/47"
+    state: merged
+    date: 2026-12-25
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 46
+    title: "Release: build the web from the exact commit"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/46"
+    state: merged
+    date: 2026-12-25
+    category: tooling
+    ownership: external
   - repo: "0xAdriaTorralba/YAFE"
     pr: 45
     title: "Deep zoom skips the first iterations with a series"
@@ -1279,6 +1319,14 @@ contributions:
     state: merged
     date: 2021-03-02
     category: academic
+    ownership: external
+  - repo: "bike-outliner/extensions-registry"
+    pr: 7
+    title: "Update vim-keybindings to v0.2.0"
+    url: "https://github.com/bike-outliner/extensions-registry/pull/7"
+    state: open
+    date: 2026-12-25
+    category: tooling
     ownership: external
   - repo: "raycast/extensions"
     pr: 35623
