@@ -42,8 +42,9 @@ from pathlib import Path
 from ruamel.yaml import YAML
 
 DEFAULT_RPC_URL = "https://rpc.sepolia.ethpandaops.io"
-# The default endpoint refuses eth_getLogs ranges over 30000 blocks.
-LOG_WINDOW = 30_000
+# The default endpoint spreads requests over several nodes. The strictest one
+# refuses eth_getLogs ranges over 10000 blocks (seen 2026-12-26).
+LOG_WINDOW = 10_000
 # First Sepolia block of 2025-12-30 (UTC), the date of the player's first solve.
 FIRST_BLOCK = 9_941_666
 ETHERNAUT_ADDRESS = "0xa3e7317E591D5A0F1c605be1b3aC4D2ae56104d6"

@@ -75,8 +75,8 @@ class FakeNode:
         assert flt["address"] == re_mod.ETHERNAUT_ADDRESS
         assert flt["topics"] == [re_mod.LEVEL_COMPLETED_TOPIC0, re_mod.pad_address_topic(PLAYER)]
         lo, hi = int(flt["fromBlock"], 16), int(flt["toBlock"], 16)
-        if hi - lo + 1 > 30_000:
-            return {"error": {"code": -32012, "message": "getLogs request exceeded max allowed range"}}
+        if hi - lo + 1 > 10_000:
+            return {"error": {"code": -32602, "message": "Logs request reads too many blocks, over the maximum of 10000 per request."}}
         if self.broken_from is not None and hi >= self.broken_from:
             return {"error": {"code": -32005, "message": "rate limited"}}
         self.ranges.append((lo, hi))
@@ -108,12 +108,12 @@ def run_main(monkeypatch, tmp_path):
 
 
 def test_scan_covers_every_block_once_within_the_cap(use_node):
-    first, head = 1_000, 70_500
-    logs = [_log(LEVEL_A, first, 1), _log(LEVEL_A, 30_999, 2), _log(LEVEL_B, 31_000, 3), _log(LEVEL_B, head, 4)]
+    first, head = 1_000, 24_500
+    logs = [_log(LEVEL_A, first, 1), _log(LEVEL_A, 10_999, 2), _log(LEVEL_B, 11_000, 3), _log(LEVEL_B, head, 4)]
     node = use_node(FakeNode(head, logs))
 
     assert re_mod.fetch_logs_rpc(RPC, PLAYER, first) == logs
-    assert node.ranges == [(1_000, 30_999), (31_000, 60_999), (61_000, 70_500)]
+    assert node.ranges == [(1_000, 10_999), (11_000, 20_999), (21_000, 24_500)]
     # The default endpoint answers 403 to urllib's default User-Agent.
     assert not any((ua or "Python-urllib").startswith("Python-urllib") for ua in node.user_agents)
 
