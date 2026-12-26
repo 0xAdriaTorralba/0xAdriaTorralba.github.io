@@ -11,11 +11,15 @@ player has on-chain evidence of solving. Leaves `team_events`,
 `damn_vulnerable_defi`, `writeup`, comments, and ordering untouched. Runs daily
 via .github/workflows/refresh-ethernaut.yml.
 
-Logs come from the Blockscout Sepolia API by default: one call covers the whole
-chain and returns block timestamps. Public Sepolia JSON-RPC gateways now cap
-`eth_getLogs` ranges (Tenderly: 1400 blocks without an access key since
-2026-12-16), so JSON-RPC is used only when `--rpc-url` or `SEPOLIA_RPC_URL`
-names an endpoint that accepts a full-range query.
+Logs come from a public Sepolia JSON-RPC endpoint that needs no key. Such
+endpoints cap the block range of `eth_getLogs`, so the script scans the chain in
+windows of LOG_WINDOW blocks from FIRST_BLOCK to the head. `--rpc-url` or
+`SEPOLIA_RPC_URL` names a different endpoint. Blockscout, the source before
+this one, answers scripts with a bot-protection 403 since 2026-12-23 and asks
+for an API key (https://docs.blockscout.com/rate-limits).
+
+If any request fails, the script exits before it writes, so the YAML keeps the
+last good data.
 
 Usage:
     python3 scripts/refresh_ethernaut.py \\
@@ -32,13 +36,17 @@ import os
 import sys
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 from pathlib import Path
 
 from ruamel.yaml import YAML
 
-DEFAULT_LOGS_API = "https://eth-sepolia.blockscout.com/api"
+DEFAULT_RPC_URL = "https://rpc.sepolia.ethpandaops.io"
+# The default endpoint spreads requests over several nodes. The strictest one
+# refuses eth_getLogs ranges over 10000 blocks (seen 2026-12-26).
+LOG_WINDOW = 10_000
+# First Sepolia block of 2025-12-30 (UTC), the date of the player's first solve.
+FIRST_BLOCK = 9_941_666
 ETHERNAUT_ADDRESS = "0xa3e7317E591D5A0F1c605be1b3aC4D2ae56104d6"
 # keccak256("LevelCompletedLog(address,address,address)")
 LEVEL_COMPLETED_TOPIC0 = "0x5038a30b900118d4e513ba62ebd647a96726a6f81b8fda73c21e9da45df5423d"
@@ -47,7 +55,7 @@ DEPLOY_MAP_URL = (
     "client/src/gamedata/deploy.sepolia.json"
 )
 REQUEST_TIMEOUT = 30
-RETRY_COUNT = 3
+RETRY_COUNT = 5
 RETRY_SLEEP = 2.0
 
 
@@ -58,7 +66,11 @@ def rpc_call(url: str, method: str, params: list) -> object:
     req = urllib.request.Request(
         url,
         data=payload,
-        headers={"Content-Type": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            # The default endpoint answers 403 to urllib's default User-Agent.
+            "User-Agent": "ethernaut-progress-refresh/1.0",
+        },
         method="POST",
     )
     last_err: Exception | None = None
@@ -110,65 +122,33 @@ def pad_address_topic(addr: str) -> str:
     return "0x" + clean.rjust(64, "0")
 
 
-def fetch_logs_explorer(api_url: str, player: str) -> list[dict]:
-    """Fetch the player's LevelCompletedLog events from an Etherscan-compatible
-    explorer API (Blockscout by default).
-
-    One call with `fromBlock=0&toBlock=latest`; the explorer returns at most
-    1000 logs per page, far above the 41 Ethernaut levels.
+def fetch_logs_rpc(rpc_url: str, player: str, first_block: int) -> list[dict]:
+    """Fetch the player's LevelCompletedLog events from `first_block` to the
+    chain head, one `eth_getLogs` call per LOG_WINDOW blocks. Exits if any
+    window fails: a partial scan must not pass for a complete one.
     """
-    query = urllib.parse.urlencode(
-        {
-            "module": "logs",
-            "action": "getLogs",
-            "fromBlock": "0",
-            "toBlock": "latest",
-            "address": ETHERNAUT_ADDRESS,
-            "topic0": LEVEL_COMPLETED_TOPIC0,
-            "topic1": pad_address_topic(player),
-            "topic0_1_opr": "and",
-        }
-    )
-    # Blockscout answers 403 to urllib's default "Python-urllib" User-Agent.
-    req = urllib.request.Request(
-        f"{api_url}?{query}",
-        headers={"User-Agent": "ethernaut-progress-refresh/1.0", "Accept": "application/json"},
-    )
-    last_err: Exception | None = None
-    for attempt in range(RETRY_COUNT):
-        try:
-            with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            result = data.get("result")
-            if data.get("status") == "1" and isinstance(result, list):
-                return result
-            if data.get("message", "").lower().startswith("no records"):
-                return []
-            raise RuntimeError(f"explorer error: {data.get('message')}: {result}")
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError) as exc:
-            last_err = exc
-            if attempt < RETRY_COUNT - 1:
-                time.sleep(RETRY_SLEEP * (attempt + 1))
-    raise SystemExit(
-        f"error: explorer getLogs failed after {RETRY_COUNT} retries: {last_err}"
-    )
-
-
-def fetch_logs_rpc(rpc_url: str, player: str) -> list[dict]:
-    """Fetch the player's LevelCompletedLog events with one JSON-RPC
-    `eth_getLogs` call over the whole chain. Needs an endpoint without a
-    block-range cap (usually one with an access key).
-    """
-    params = [
-        {
-            "fromBlock": "0x0",
-            "toBlock": "latest",
-            "address": ETHERNAUT_ADDRESS,
-            "topics": [LEVEL_COMPLETED_TOPIC0, pad_address_topic(player)],
-        }
-    ]
-    result = rpc_call(rpc_url, "eth_getLogs", params)
-    return list(result) if isinstance(result, list) else []
+    head = int(rpc_call(rpc_url, "eth_blockNumber", []), 16)
+    logs: list[dict] = []
+    for start in range(first_block, head + 1, LOG_WINDOW):
+        end = min(start + LOG_WINDOW - 1, head)
+        result = rpc_call(
+            rpc_url,
+            "eth_getLogs",
+            [
+                {
+                    "fromBlock": hex(start),
+                    "toBlock": hex(end),
+                    "address": ETHERNAUT_ADDRESS,
+                    "topics": [LEVEL_COMPLETED_TOPIC0, pad_address_topic(player)],
+                }
+            ],
+        )
+        if not isinstance(result, list):
+            raise SystemExit(
+                f"error: eth_getLogs returned no list for blocks {start}-{end}: {result!r}"
+            )
+        logs.extend(result)
+    return logs
 
 
 def earliest_solve_per_level(logs: list[dict]) -> dict[str, dict]:
@@ -185,17 +165,14 @@ def earliest_solve_per_level(logs: list[dict]) -> dict[str, dict]:
     return {addr: log for addr, (_int, log) in best.items()}
 
 
-def log_date_utc(log: dict, rpc_url: str | None) -> str:
-    """Block date (UTC) of a log. Explorer logs carry `timeStamp`; JSON-RPC
-    logs need one eth_getBlockByNumber call."""
-    ts_hex = log.get("timeStamp")
-    if ts_hex:
-        ts = int(ts_hex, 16)
-    elif rpc_url:
+def log_date_utc(log: dict, rpc_url: str) -> str:
+    """Block date (UTC) of a log. Some nodes add `blockTimestamp` to each log;
+    the others need one eth_getBlockByNumber call."""
+    ts_hex = log.get("blockTimestamp")
+    if not ts_hex:
         blk = rpc_call(rpc_url, "eth_getBlockByNumber", [log["blockNumber"], False])
-        ts = int(blk["timestamp"], 16)
-    else:
-        raise SystemExit(f"error: log in block {log['blockNumber']} has no timestamp")
+        ts_hex = blk["timestamp"]
+    ts = int(ts_hex, 16)
     return _dt.datetime.fromtimestamp(ts, tz=_dt.timezone.utc).date().isoformat()
 
 
@@ -205,22 +182,20 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("_data/ctf_progress.yml"))
     parser.add_argument(
         "--rpc-url",
-        default=os.environ.get("SEPOLIA_RPC_URL") or None,
-        help="Sepolia JSON-RPC endpoint without a getLogs block-range cap. "
-        "When unset, logs come from --logs-api.",
+        default=os.environ.get("SEPOLIA_RPC_URL") or DEFAULT_RPC_URL,
+        help="Sepolia JSON-RPC endpoint that keeps old logs and accepts "
+        f"eth_getLogs ranges of {LOG_WINDOW} blocks.",
     )
     parser.add_argument(
-        "--logs-api",
-        default=DEFAULT_LOGS_API,
-        help="Etherscan-compatible explorer API used when --rpc-url is unset.",
+        "--first-block",
+        type=int,
+        default=FIRST_BLOCK,
+        help="Block where the scan starts. Must not be after the player's first solve.",
     )
     args = parser.parse_args()
 
     deploy_map = fetch_deploy_map()
-    if args.rpc_url:
-        logs = fetch_logs_rpc(args.rpc_url, args.player)
-    else:
-        logs = fetch_logs_explorer(args.logs_api, args.player)
+    logs = fetch_logs_rpc(args.rpc_url, args.player, args.first_block)
     earliest = earliest_solve_per_level(logs)
 
     yaml = YAML()
