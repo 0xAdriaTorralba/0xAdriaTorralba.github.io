@@ -486,6 +486,7 @@ footer.fixed-bottom {
 
   a {
     color: var(--global-footer-link-color);
+    text-decoration: underline; // the colour alone does not separate these links from the text
 
     &:hover {
       color: var(--global-theme-color);
