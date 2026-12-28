@@ -16,6 +16,30 @@
 #   repo, pr, title, url, state, date, category, ownership
 
 contributions:
+  - repo: "raycast/extensions"
+    pr: 35623
+    title: "Add mailmate extension"
+    url: "https://github.com/raycast/extensions/pull/35623"
+    state: merged
+    date: 2026-12-28
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 50
+    title: "Web: 'Saved' only when the browser stored the work"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/50"
+    state: merged
+    date: 2026-12-28
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 49
+    title: "Web: two open tabs keep the views and palettes of each other"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/49"
+    state: merged
+    date: 2026-12-28
+    category: tooling
+    ownership: external
   - repo: "bike-outliner/extensions-registry"
     pr: 7
     title: "Update vim-keybindings to v0.2.0"
@@ -1328,12 +1352,12 @@ contributions:
     date: 2021-03-02
     category: academic
     ownership: external
-  - repo: "raycast/extensions"
-    pr: 35623
-    title: "Add mailmate extension"
-    url: "https://github.com/raycast/extensions/pull/35623"
+  - repo: "linearmouse/linearmouse"
+    pr: 1591
+    title: "Pinch zoom with a side wheel without holding a modifier key"
+    url: "https://github.com/linearmouse/linearmouse/pull/1591"
     state: open
-    date: 2026-12-20
+    date: 2026-12-27
     category: tooling
     ownership: external
   - repo: "0xAdriaTorralba/YAFE"
