@@ -39,6 +39,13 @@ nav_order: 2 # directly after about
   }
   /* Flip the panel to right-anchored for tips that sit near the viewport's right edge. */
   .tip--right .tip__panel { left: auto; right: 0; }
+  /* Up to 991px wide, the panel starts at the heading, not at the icon. Next to the icon it
+     passed the right edge, and a hidden panel still makes the page wider. */
+  @media (max-width: 991.98px) {
+    .tip { position: static; }
+    .post h2[id], .ctf-tracker__header { position: relative; }
+    .tip__panel, .tip--right .tip__panel { left: 0; right: 0; width: auto; max-width: 420px; }
+  }
 
   /* Even vertical rhythm between top-level H2 sections on /security/.
      First H2 hugs the page lede; every H2 after it gets a consistent gap
