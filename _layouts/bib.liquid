@@ -160,6 +160,9 @@
     {% else %}
       {% capture entrytype %}{% endcapture %}
     {% endif %}
+    {% comment %} Liquid keeps these variables from one entry to the next: empty them, or an entry without a month shows the previous one. {% endcomment %}
+    {% assign entrymonth = '' %}
+    {% assign entryyear = '' %}
     {% if entry.month %}
       {% capture entrymonth %}{{ " " }}{{ entry.month | capitalize }}{% endcapture %}
     {% endif %}

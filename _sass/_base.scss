@@ -911,6 +911,11 @@ html.transition *:after {
 
 // Extra Markdown style (post Customization)
 .post {
+  // A URL written as text is one long word: break it, or it makes the page wider than a phone.
+  article {
+    overflow-wrap: break-word;
+  }
+
   .post-meta {
     color: var(--global-text-color-light);
     font-size: 0.875rem;
