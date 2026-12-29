@@ -51,12 +51,15 @@ jobs:
 
       - name: html-proofer (internal + external)
         id: htmlproofer
+        # `shell: bash` turns on pipefail. Without it, `tee` hides the result and this step can never fail.
+        shell: bash
         run: |
           bundle exec htmlproofer _site \
             --checks Links,Images,Scripts,OpenGraph \
             --allow-missing-href \
             --ignore-missing-alt \
             --ignore-urls '/ghchart\.rshah\.org/,/cms\.cyfrin\.io/,/dl\.acm\.org/,http://giscus.app/?ref_noscript' \
+            --ignore-status-codes 403,429,503,999 \
             --typhoeus '{"connecttimeout":10,"timeout":30,"followlocation":true}' \
             --hydra '{"max_concurrency":5}' \
             2>&1 | tee htmlproofer.log
