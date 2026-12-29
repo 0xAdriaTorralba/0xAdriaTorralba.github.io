@@ -16,6 +16,30 @@
 #   repo, pr, title, url, state, date, category, ownership
 
 contributions:
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 65
+    title: "ci: a link check that can fail, and no runs for replaced pushes"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/65"
+    state: merged
+    date: 2026-12-29
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 64
+    title: "fix: broken links on the home, research, security, CV and project pages"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/64"
+    state: merged
+    date: 2026-12-29
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 63
+    title: "fix: publication dates, search titles, mobile width, MathJax and build time"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/63"
+    state: merged
+    date: 2026-12-29
+    category: portfolio
+    ownership: own
   - repo: "raycast/extensions"
     pr: 35623
     title: "Add mailmate extension"
@@ -1351,6 +1375,14 @@ contributions:
     state: merged
     date: 2021-03-02
     category: academic
+    ownership: external
+  - repo: "InsaneArts/atlas"
+    pr: 119
+    title: "fix(logout): say when macOS still lists the helper as logged in"
+    url: "https://github.com/InsaneArts/atlas/pull/119"
+    state: open
+    date: 2026-12-28
+    category: tooling
     ownership: external
   - repo: "linearmouse/linearmouse"
     pr: 1591
