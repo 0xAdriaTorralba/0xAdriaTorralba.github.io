@@ -41,4 +41,4 @@ The solution is based on **Gradient Boosting Trees** with hand-crafted features 
 
 ## Contributors
 
-Developed with [Marcos Moreno Blanco](https://github.com/MarcosMorenoBlanco).
+Developed with Marcos Moreno Blanco.

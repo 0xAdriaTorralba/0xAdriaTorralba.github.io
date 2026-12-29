@@ -143,12 +143,10 @@ this section is hidden.
 
 <h2 id="certifications">
   certifications &amp; coursework
-  <span class="tip" tabindex="0" role="button" aria-label="Public certificates of completion for security- and smart-contract-focused courses I've taken. Each badge links to the course page; the Verify link goes to my public Cyfrin Profile so the completion can be confirmed by anyone.">
+  <span class="tip" tabindex="0" role="button" aria-label="Public certificates of completion for security- and smart-contract-focused courses I've taken.">
     <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
     <span class="tip__panel" role="tooltip">
       Public certificates of completion for security- and smart-contract-focused courses I've taken.
-      Each badge links to the course page; the <em>Verify</em> link goes to my public Cyfrin Profile
-      so the completion can be confirmed by anyone.
     </span>
   </span>
 </h2>

@@ -12,6 +12,15 @@
   proctored cert lands.
 {%- endcomment -%}
 
+{%- comment -%}
+  Cyfrin has been down since 16 Nov 2026 (github.com/Cyfrin/Updraft/issues/613).
+  While `link_cyfrin` is false, its entries show only the badge, title, category
+  and date, with no course link and no "Verify" link. When the site is back: set
+  it to true, put the `badge_url` values back in _data/certifications.yml and
+  restore the link sentence in the tooltip of /security/#certifications.
+{%- endcomment -%}
+{%- assign link_cyfrin = false -%}
+
 {%- assign certs = site.data.certifications.certifications -%}
 
 {%- if certs and certs.size > 0 -%}
@@ -42,6 +51,15 @@
       max-height: 100%;
       object-fit: contain;
     }
+    .cert-badge--icon {
+      width: 40px;
+      height: 40px;
+      font-size: 1.5rem;
+      color: var(--global-text-color-light);
+    }
+    .cert-badge--icon a {
+      color: inherit;
+    }
     .cert-body {
       flex: 1 1 auto;
       min-width: 0;
@@ -60,23 +78,39 @@
   </style>
   <ul class="cert-list">
     {%- for c in sorted -%}
+      {%- assign cert_url = c.url -%}
+      {%- assign cert_verify = c.verification_url -%}
+      {%- if c.provider contains 'Cyfrin' and link_cyfrin == false -%}
+        {%- assign cert_url = null -%}
+        {%- assign cert_verify = null -%}
+      {%- endif -%}
       <li class="cert-item">
         {%- if c.badge_url -%}
           <div class="cert-badge">
-            {%- if c.url -%}
-              <a href="{{ c.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ c.title }} course page">
+            {%- if cert_url -%}
+              <a href="{{ cert_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ c.title }} course page">
                 <img src="{{ c.badge_url }}" alt="{{ c.title }} badge" loading="lazy">
               </a>
             {%- else -%}
               <img src="{{ c.badge_url }}" alt="{{ c.title }} badge" loading="lazy">
             {%- endif -%}
           </div>
+        {%- elsif cert_url -%}
+          <div class="cert-badge cert-badge--icon">
+            <a href="{{ cert_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ c.title }} course page">
+              <i class="fa-solid fa-award" aria-hidden="true"></i>
+            </a>
+          </div>
+        {%- else -%}
+          <div class="cert-badge cert-badge--icon">
+            <i class="fa-solid fa-award" aria-hidden="true"></i>
+          </div>
         {%- endif -%}
         <div class="cert-body">
           <div class="cert-row">
             <div class="cert-title" style="flex: 1 1 auto; min-width: 0;">
-              {%- if c.url -%}
-                <a href="{{ c.url }}" target="_blank" rel="noopener noreferrer"
+              {%- if cert_url -%}
+                <a href="{{ cert_url }}" target="_blank" rel="noopener noreferrer"
                   ><strong>{{ c.title }}</strong></a
                 >
               {%- else -%}
@@ -97,13 +131,13 @@
               {%- endif -%}
             </div>
           </div>
-          {%- if c.notes or c.verification_url -%}
+          {%- if c.notes or cert_verify -%}
             <div style="font-size: 0.85rem; margin-top: 0.25rem; display: flex; gap: 0.9rem; align-items: center; flex-wrap: wrap;">
               {%- if c.notes -%}
                 <span class="text-muted">{{ c.notes }}</span>
               {%- endif -%}
-              {%- if c.verification_url -%}
-                <a href="{{ c.verification_url }}" target="_blank" rel="noopener noreferrer" data-toggle="tooltip" title="Public verification">
+              {%- if cert_verify -%}
+                <a href="{{ cert_verify }}" target="_blank" rel="noopener noreferrer" data-toggle="tooltip" title="Public verification">
                   <i class="fa-solid fa-certificate"></i> Verify
                 </a>
               {%- endif -%}

@@ -34,7 +34,7 @@ certifications:
     track: "completion"
     category: defi
     url: "https://updraft.cyfrin.io/courses/uniswap-v2"
-    badge_url: "https://cms.cyfrin.io/assets/uniswap-v2-1749211117.png"
+    badge_url: null # https://cms.cyfrin.io/assets/uniswap-v2-1749211117.png
     verification_url: "https://profiles.cyfrin.io/u/0xadriatorralba/achievements"
     notes: null
 
@@ -44,7 +44,7 @@ certifications:
     track: "completion"
     category: formal-verification
     url: "https://updraft.cyfrin.io/courses/formal-verification"
-    badge_url: "https://cms.cyfrin.io/assets/assembly.png"
+    badge_url: null # https://cms.cyfrin.io/assets/assembly.png
     verification_url: "https://profiles.cyfrin.io/u/0xadriatorralba/achievements"
     notes: null
 
@@ -54,7 +54,7 @@ certifications:
     track: "completion"
     category: solidity
     url: "https://updraft.cyfrin.io/courses/foundry"
-    badge_url: "https://cms.cyfrin.io/assets/foundry-fundamentals.png"
+    badge_url: null # https://cms.cyfrin.io/assets/foundry-fundamentals.png
     verification_url: "https://profiles.cyfrin.io/u/0xadriatorralba/achievements"
     notes: null
 
@@ -64,6 +64,6 @@ certifications:
     track: "completion"
     category: solidity
     url: "https://updraft.cyfrin.io/courses/solidity"
-    badge_url: "https://cms.cyfrin.io/assets/solidity-101.png"
+    badge_url: null # https://cms.cyfrin.io/assets/solidity-101.png
     verification_url: "https://profiles.cyfrin.io/u/0xadriatorralba/achievements"
     notes: null

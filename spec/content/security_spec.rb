@@ -41,12 +41,14 @@ RSpec.describe "/security/" do
       end
     end
 
-    it "every Cyfrin cert links to profiles.cyfrin.io for verification" do
-      verify_links = doc.css(".cert-item a").select { |a| a.text.include?("Verify") }
-      expect(verify_links.length).to be >= 1
-      verify_links.each do |a|
-        expect(a["href"]).to match(%r{^https://profiles\.cyfrin\.io/}),
-          "verification URL doesn't point at Cyfrin Profiles: #{a['href']}"
+    # Cyfrin is down: `link_cyfrin` in _includes/certifications.liquid is false.
+    # When it is true again, expect the "Verify" links to profiles.cyfrin.io here.
+    it "every Cyfrin cert keeps its badge and has no link while Cyfrin is down" do
+      items = doc.css(".cert-item").select { |i| i.text.include?("Cyfrin") }
+      expect(items).not_to be_empty
+      items.each do |item|
+        expect(item.at_css(".cert-badge")).not_to be_nil, "no badge: #{item.text.strip[0, 80]}"
+        expect(item.css("a").map { |a| a["href"] }).to be_empty
       end
     end
   end
