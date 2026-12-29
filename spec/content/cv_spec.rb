@@ -21,8 +21,9 @@ RSpec.describe "/cv/" do
       expect(h2_texts.any? { |t| t.include?("certifications") && t.include?("coursework") }).to be(true)
     end
 
-    it "every cert item has an external link (course page)" do
-      doc.css(".cert-list .cert-item").each do |item|
+    # Cyfrin is down: its entries have no link (see _includes/certifications.liquid).
+    it "every cert item of another provider has an external link (course page)" do
+      doc.css(".cert-list .cert-item").reject { |i| i.text.include?("Cyfrin") }.each do |item|
         link = item.at_css('a[href^="http"]')
         expect(link).not_to be_nil, "cert item missing external link: #{item.text.strip[0, 80]}"
       end
