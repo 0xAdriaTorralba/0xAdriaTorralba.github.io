@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Support for Pedal - City Bikes.">
+  <title>Pedal - City Bikes Support</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav aria-label="Pedal pages">
+    <a href="index.html">Pedal</a>
+    <a href="privacy-policy.html">Privacy</a>
+    <a href="es/support.html" lang="es" hreflang="es">Español</a>
+    <a href="ca/support.html" lang="ca" hreflang="ca">Català</a>
+  </nav>
+
+  <main>
+    <h1>Support</h1>
+    <p class="updated">Pedal - City Bikes for iPhone, Apple Watch, and widgets</p>
+
+    <h2>Contact</h2>
+    <p>
+      Email <a href="mailto:0xadriatorralba@proton.me">0xadriatorralba@proton.me</a>.
+      Include your Pedal version and build number from the app's Settings screen, your iOS or
+      watchOS version, the selected city, and the steps that reproduce the problem. Do not send
+      precise location or other sensitive information.
+    </p>
+
+    <h2>Location is unavailable</h2>
+    <ol>
+      <li>Open iOS Settings &gt; Privacy &amp; Security &gt; Location Services &gt; Pedal.</li>
+      <li>Choose “While Using the App” and enable Precise Location if you want the most accurate distance ordering.</li>
+      <li>Return to Pedal and refresh. The rest of the app remains usable if you prefer not to grant location.</li>
+    </ol>
+
+    <h2>A widget is stale or has no location</h2>
+    <ol>
+      <li>Confirm Pedal has location permission and that Location Services are enabled.</li>
+      <li>Open the widget's configuration and confirm the expected station or favorite group is selected.</li>
+      <li>Use the widget's refresh control where available. WidgetKit ultimately controls background refresh timing.</li>
+      <li>If the issue persists, remove and add the widget again.</li>
+    </ol>
+
+    <h2>Favorites are not syncing</h2>
+    <ol>
+      <li>Confirm you are signed in to iCloud on each device.</li>
+      <li>Open Pedal Settings and verify iCloud Sync is enabled.</li>
+      <li>Keep Pedal open briefly on both devices so iCloud and WatchConnectivity can deliver updates.</li>
+    </ol>
+
+    <h2>Station data is missing or outdated</h2>
+    <p>
+      Pull to refresh and verify your internet connection. Pedal displays public data supplied
+      by <a href="https://citybik.es/" rel="external noopener">CityBikes</a>; an individual
+      network may temporarily be delayed or unavailable.
+    </p>
+
+    <h2>Remove your data</h2>
+    <p>
+      To erase everything Pedal stores, open Pedal Settings, choose
+      <strong>Reset Pedal Data…</strong>, and confirm. This removes saved cities, favorite groups,
+      custom station names, preferences, cached station and location data, and the data shared
+      with Pedal's widgets and your paired Apple Watch (the Watch applies the reset the next
+      time it connects). Choose <em>Reset This Device</em> to keep iCloud
+      data (iCloud Sync is turned off so it cannot restore automatically) or
+      <em>Reset This Device &amp; iCloud</em> to also delete Pedal's favorites and custom names from
+      your private iCloud key-value store. Your system location permission is not changed.
+    </p>
+    <p>
+      You can also delete individual favorite groups and custom station names inside Pedal. Make
+      those deletions while iCloud Sync is on if you want them propagated to iCloud, then disable
+      sync if desired. Removing Pedal and its companion components removes their local data
+      according to the operating system's data-management behavior. See the
+      <a href="privacy-policy.html">Privacy Policy</a> for details.
+    </p>
+  </main>
+
+  <footer>
+    Pedal is an independent app and is not an official support channel for CityBikes or any
+    bike-share operator.
+  </footer>
+</body>
+</html>

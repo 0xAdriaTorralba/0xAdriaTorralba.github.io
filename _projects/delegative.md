@@ -26,7 +26,7 @@ The system is split into two components:
 
 **Smart Contract (`delegative/contracts`)** — A Mina zkApp that receives a batch of votes, verifies timestamps are valid, checks for duplicates, and finalises a poll result. Zero-knowledge proofs ensure vote validity without revealing individual votes.
 
-**Frontend (`delegative/ui`)** — A Next.js application that provides the governance interface: creating proposals, casting votes, delegating voting power, and revoking delegations. Live at [ui-ruby-chi.vercel.app](https://ui-ruby-chi.vercel.app).
+**Frontend (`delegative/ui`)** — A Next.js application that provides the governance interface: creating proposals, casting votes, delegating voting power, and revoking delegations.
 
 ## Tech Stack
 

@@ -9,10 +9,1021 @@
 # scripts/refresh_contributions.py and re-run the workflow
 # (Actions → "Refresh contributions data" → "Run workflow").
 #
+# To mark a repo as owned by the site owner (so it shows up under the
+# "my projects" scope filter), add it to OWNED_REPOS in the same script.
+#
 # Fields per entry:
-#   repo, pr, title, url, state, date, category
+#   repo, pr, title, url, state, date, category, ownership
 
 contributions:
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 65
+    title: "ci: a link check that can fail, and no runs for replaced pushes"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/65"
+    state: merged
+    date: 2026-12-29
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 64
+    title: "fix: broken links on the home, research, security, CV and project pages"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/64"
+    state: merged
+    date: 2026-12-29
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 63
+    title: "fix: publication dates, search titles, mobile width, MathJax and build time"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/63"
+    state: merged
+    date: 2026-12-29
+    category: portfolio
+    ownership: own
+  - repo: "raycast/extensions"
+    pr: 35623
+    title: "Add mailmate extension"
+    url: "https://github.com/raycast/extensions/pull/35623"
+    state: merged
+    date: 2026-12-28
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 50
+    title: "Web: 'Saved' only when the browser stored the work"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/50"
+    state: merged
+    date: 2026-12-28
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 49
+    title: "Web: two open tabs keep the views and palettes of each other"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/49"
+    state: merged
+    date: 2026-12-28
+    category: tooling
+    ownership: external
+  - repo: "bike-outliner/extensions-registry"
+    pr: 7
+    title: "Update vim-keybindings to v0.2.0"
+    url: "https://github.com/bike-outliner/extensions-registry/pull/7"
+    state: merged
+    date: 2026-12-26
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 62
+    title: "fix(ci): scan the Ethernaut logs in windows of 10000 blocks"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/62"
+    state: merged
+    date: 2026-12-26
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 61
+    title: "fix(ci): read Ethernaut logs from a keyless Sepolia RPC"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/61"
+    state: merged
+    date: 2026-12-26
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 48
+    title: "Tests: the 3D export test waits until the camera is still"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/48"
+    state: merged
+    date: 2026-12-25
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 47
+    title: "Tests: page change during a CPU render, and a kept label height in a closed panel"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/47"
+    state: merged
+    date: 2026-12-25
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 46
+    title: "Release: build the web from the exact commit"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/46"
+    state: merged
+    date: 2026-12-25
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 45
+    title: "Deep zoom skips the first iterations with a series"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/45"
+    state: merged
+    date: 2026-12-25
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 44
+    title: "The release keeps the Mac awake and reports sleep"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/44"
+    state: merged
+    date: 2026-12-25
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 60
+    title: "feat(pedal): add the Pedal app pages"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/60"
+    state: merged
+    date: 2026-12-25
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 43
+    title: "The screen stays on only for a video or for moving colours in front"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/43"
+    state: merged
+    date: 2026-12-24
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 42
+    title: "A text keeps its last line at each display density; tests that do not depend on the time"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/42"
+    state: merged
+    date: 2026-12-24
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 41
+    title: "The iterations and the page of an opened bookmark become the settings; a test for a link without a colormap"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/41"
+    state: merged
+    date: 2026-12-24
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 40
+    title: "The Mandelbrot view shows in its small frame on a phone, and the four minor points of PR #39"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/40"
+    state: merged
+    date: 2026-12-24
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 39
+    title: "Legacy colours on the web with an Apple GPU, the colormap of a link as the setting, and the minor points of the Julia deep zoom"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/39"
+    state: merged
+    date: 2026-12-24
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 38
+    title: "Deep zoom of Julia sets with perturbation (to a view width of 1e-32)"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/38"
+    state: merged
+    date: 2026-12-23
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 37
+    title: "The palette and the options of a shared link are temporary until the user keeps them"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/37"
+    state: merged
+    date: 2026-12-23
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 36
+    title: "Stop a release with untracked files, and list the third-party binaries"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/36"
+    state: merged
+    date: 2026-12-23
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 35
+    title: "Video export: zoom, Julia constant, Mandelbulb power"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/35"
+    state: merged
+    date: 2026-12-23
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 34
+    title: "Accessibility: keyboard, visible focus, contrast, text size, screen reader"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/34"
+    state: merged
+    date: 2026-12-23
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 33
+    title: "Catalan, Spanish and English interface"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/33"
+    state: merged
+    date: 2026-12-23
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 32
+    title: "Draw a deep view only when it changes"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/32"
+    state: merged
+    date: 2026-12-23
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 31
+    title: "Deep zoom 5: measured frame times and the iOS simulator check in DESIGN.md"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/31"
+    state: merged
+    date: 2026-12-22
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 30
+    title: "Deep zoom 4: the GPU page takes 10 000 iterations"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/30"
+    state: merged
+    date: 2026-12-22
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 29
+    title: "Deep zoom 3: camera, links and bookmarks keep the digits of a deep view"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/29"
+    state: merged
+    date: 2026-12-22
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 28
+    title: "Deep zoom 2: perturbation path for the Mandelbrot set"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/28"
+    state: merged
+    date: 2026-12-22
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 27
+    title: "Deep zoom 1: design and fixed-point numbers"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/27"
+    state: merged
+    date: 2026-12-22
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35728
+    title: "Update hyperduck-history extension: turn on history from the command"
+    url: "https://github.com/raycast/extensions/pull/35728"
+    state: merged
+    date: 2026-12-22
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 59
+    title: "ci: move actions to Node.js 24 and run e2e on ubuntu-latest again"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/59"
+    state: merged
+    date: 2026-12-20
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 58
+    title: "content(research): BCRA published title and Web of Science profile link"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/58"
+    state: merged
+    date: 2026-12-20
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 57
+    title: "content: Bike Sharing published, December Raycast widgets, Hyperduck History"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/57"
+    state: merged
+    date: 2026-12-20
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 56
+    title: "fix(ci): read Ethernaut logs from Blockscout instead of a capped RPC"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/56"
+    state: merged
+    date: 2026-12-20
+    category: portfolio
+    ownership: own
+  - repo: "raycast/extensions"
+    pr: 35580
+    title: "Update hyperduck-history extension"
+    url: "https://github.com/raycast/extensions/pull/35580"
+    state: merged
+    date: 2026-12-20
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35467
+    title: "Add bike-sharing extension"
+    url: "https://github.com/raycast/extensions/pull/35467"
+    state: merged
+    date: 2026-12-20
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35163
+    title: "[Wi-Fi] Add Wi-Fi widget"
+    url: "https://github.com/raycast/extensions/pull/35163"
+    state: merged
+    date: 2026-12-18
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35176
+    title: "[Speedtest] Add Last Speed Test widget"
+    url: "https://github.com/raycast/extensions/pull/35176"
+    state: merged
+    date: 2026-12-17
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35175
+    title: "[Downloads Manager] Add Latest Downloads widget"
+    url: "https://github.com/raycast/extensions/pull/35175"
+    state: merged
+    date: 2026-12-17
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35174
+    title: "[Network Drive] Add Network Drives widget"
+    url: "https://github.com/raycast/extensions/pull/35174"
+    state: merged
+    date: 2026-12-17
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35173
+    title: "[Single Disk Eject] Add Mounted Disks widget"
+    url: "https://github.com/raycast/extensions/pull/35173"
+    state: merged
+    date: 2026-12-17
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35172
+    title: "[Display Modes] Add Displays widget"
+    url: "https://github.com/raycast/extensions/pull/35172"
+    state: merged
+    date: 2026-12-17
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 26
+    title: "Orbit: show it always, or only while touching the Julia view"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/26"
+    state: merged
+    date: 2026-12-17
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 23
+    title: "Option models replace the hidden uGUI controls (2 of 3)"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/23"
+    state: merged
+    date: 2026-12-16
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 24
+    title: "Remove TextMesh Pro and the code that nothing calls (3 of 3)"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/24"
+    state: merged
+    date: 2026-12-16
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 22
+    title: "Remove files that nothing uses (1 of 3)"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/22"
+    state: merged
+    date: 2026-12-16
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 21
+    title: "Orbit: colours and numbers give the order of the images"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/21"
+    state: merged
+    date: 2026-12-16
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35156
+    title: "[Toothpick] Add Bluetooth Devices widget"
+    url: "https://github.com/raycast/extensions/pull/35156"
+    state: merged
+    date: 2026-12-16
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35162
+    title: "[Brew] Add Homebrew widget"
+    url: "https://github.com/raycast/extensions/pull/35162"
+    state: merged
+    date: 2026-12-16
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35161
+    title: "[Hue] Add Hue Rooms and Zones widget"
+    url: "https://github.com/raycast/extensions/pull/35161"
+    state: merged
+    date: 2026-12-16
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35158
+    title: "[Ethereum Gas Tracker] Add Gas Price widget"
+    url: "https://github.com/raycast/extensions/pull/35158"
+    state: merged
+    date: 2026-12-16
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35160
+    title: "[Ethereum Gas Tracker] Fix gas price with Etherscan API V2"
+    url: "https://github.com/raycast/extensions/pull/35160"
+    state: merged
+    date: 2026-12-16
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35155
+    title: "[Fan Control] Add Fans widget"
+    url: "https://github.com/raycast/extensions/pull/35155"
+    state: merged
+    date: 2026-12-16
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 20
+    title: "Orbit of the Julia view on the 2D CPU and GPU pages"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/20"
+    state: merged
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 19
+    title: "Remove the uGUI interface: the UI Toolkit shell is the only interface"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/19"
+    state: merged
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 18
+    title: "Shell: pan and zoom with the mouse and trackpad on desktop"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/18"
+    state: merged
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 17
+    title: "GPU 2D: widest zoom 4.5, a margin around the whole set"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/17"
+    state: merged
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 16
+    title: "Gate G2: the UI Toolkit shell is the default interface"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/16"
+    state: merged
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 15
+    title: "GPU 2D: zoom out until the whole Mandelbrot set is on screen"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/15"
+    state: merged
+    date: 2026-12-14
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 35000
+    title: "Update hyperduck-history extension"
+    url: "https://github.com/raycast/extensions/pull/35000"
+    state: merged
+    date: 2026-12-13
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 14
+    title: "iOS Phase 4: NativeGallery 1.9.5 and 120 fps"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/14"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 13
+    title: "Toolkit shell M4.2: 3D export event, crop restore (default still off)"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/13"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 12
+    title: "Toolkit shell M4.1: G2 preparation (default still off)"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/12"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 11
+    title: "New UI, milestone 4: help, live palette preview, haptics ([43])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/11"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 10
+    title: "New UI, milestone 3: library, palette editor, export flow ([43])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/10"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 9
+    title: "New UI, milestone 2: full-bleed views, bespoke controls, welcome ([43])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/9"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 8
+    title: "New UI, milestone 1: UI Toolkit shell behind ui=tk ([43])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/8"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 7
+    title: "iOS and iPadOS app, simulator-verified ([28])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/7"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 6
+    title: "Unity 6000.7.0f1 LTS migration ([36])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/6"
+    state: merged
+    date: 2026-12-12
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 5
+    title: "Night batch: export, progressive render, Buddhabrot, bookmarks, palettes, UI redesign, GPU seed fix"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/5"
+    state: merged
+    date: 2026-12-11
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 33394
+    title: "Add hyperduck-history extension"
+    url: "https://github.com/raycast/extensions/pull/33394"
+    state: merged
+    date: 2026-12-10
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 4
+    title: "Installable web app with offline start ([30])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/4"
+    state: merged
+    date: 2026-12-06
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 3
+    title: "Share a view by URL ([21])"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/3"
+    state: merged
+    date: 2026-12-06
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 2
+    title: "release-webgl.sh: keep the exact file-name case on gh-pages"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/2"
+    state: merged
+    date: 2026-12-06
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 1
+    title: "Untrack Library and binaries; Unity-free CI checks and local release script"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/1"
+    state: merged
+    date: 2026-12-06
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 49
+    title: "Content: Bike vim keybindings is listed in the extensions registry"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/49"
+    state: merged
+    date: 2026-11-28
+    category: portfolio
+    ownership: own
+  - repo: "bike-outliner/extensions-registry"
+    pr: 4
+    title: "Add vim-keybindings v0.1.0"
+    url: "https://github.com/bike-outliner/extensions-registry/pull/4"
+    state: merged
+    date: 2026-11-13
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 33384
+    title: "Update no-as-a-service extension"
+    url: "https://github.com/raycast/extensions/pull/33384"
+    state: merged
+    date: 2026-11-10
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 48
+    title: "Content: recent open-source contributions (Raycast, Bike, Falcon-512)"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/48"
+    state: merged
+    date: 2026-11-10
+    category: portfolio
+    ownership: own
+  - repo: "raycast/extensions"
+    pr: 31391
+    title: "Enhance Toggle Menu Bar with native switching and mode selection"
+    url: "https://github.com/raycast/extensions/pull/31391"
+    state: merged
+    date: 2026-11-10
+    category: tooling
+    ownership: external
+  - repo: "OpenZeppelin/openzeppelin-community-contracts"
+    pr: 245
+    title: "Add ERC-7535 Native Asset Tokenized Vault"
+    url: "https://github.com/OpenZeppelin/openzeppelin-community-contracts/pull/245"
+    state: closed
+    date: 2026-11-09
+    category: tooling
+    ownership: external
+  - repo: "raycast/extensions"
+    pr: 33193
+    title: "Update fan-control extension: Toggle Fan Speed command with current state, % of max"
+    url: "https://github.com/raycast/extensions/pull/33193"
+    state: merged
+    date: 2026-11-06
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 47
+    title: "Content: ERC-7535 merged, canonical domain + Open Graph, CV data consistency"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/47"
+    state: merged
+    date: 2026-10-31
+    category: portfolio
+    ownership: own
+  - repo: "OpenZeppelin/openzeppelin-contracts"
+    pr: 6624
+    title: "Add ERC-7535 Native Asset Vault as an ERC-4626 extension"
+    url: "https://github.com/OpenZeppelin/openzeppelin-contracts/pull/6624"
+    state: merged
+    date: 2026-10-21
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 46
+    title: "Content refresh: OpenZeppelin roles, news, security and projects"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/46"
+    state: merged
+    date: 2026-10-19
+    category: portfolio
+    ownership: own
+  - repo: "raycast/extensions"
+    pr: 30058
+    title: "Add BarShift extension"
+    url: "https://github.com/raycast/extensions/pull/30058"
+    state: closed
+    date: 2026-09-22
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/raycast-extensions"
+    pr: 1
+    title: "Enhance Toggle Menu Bar with native switching and mode selection"
+    url: "https://github.com/0xAdriaTorralba/raycast-extensions/pull/1"
+    state: closed
+    date: 2026-09-22
+    category: tooling
+    ownership: external
+  - repo: "nobu-g/DebounceMac"
+    pr: 19
+    title: "Stop writing key codes and characters to the log file"
+    url: "https://github.com/nobu-g/DebounceMac/pull/19"
+    state: merged
+    date: 2026-07-25
+    category: tooling
+    ownership: external
+  - repo: "OpenZeppelin/cairo-pq-verifiers"
+    pr: 3
+    title: "Add Poseidon hash-to-point Falcon-512 variants (cheapest configuration)"
+    url: "https://github.com/OpenZeppelin/cairo-pq-verifiers/pull/3"
+    state: closed
+    date: 2026-07-14
+    category: tooling
+    ownership: external
+  - repo: "OpenZeppelin/cairo-pq-verifiers"
+    pr: 2
+    title: "Implement Falcon-512 verifier: hint + direct variants, on-chain BLAKE2s hash-to-point"
+    url: "https://github.com/OpenZeppelin/cairo-pq-verifiers/pull/2"
+    state: merged
+    date: 2026-07-03
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 45
+    title: "chore(talks): swap ETHPrague 2026 thumbnail"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/45"
+    state: merged
+    date: 2026-05-11
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 44
+    title: "feat(talks): add ETHPrague 2026 talk; fix RECSI 2026 slides link"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/44"
+    state: merged
+    date: 2026-05-11
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 43
+    title: "feat(research): attach PDF to RECSI 2026 rollup-architectures paper"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/43"
+    state: merged
+    date: 2026-05-09
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 42
+    title: "feat(talks): add ZisK open source review talk — DevConnect Buenos Aires '25"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/42"
+    state: merged
+    date: 2026-05-08
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 41
+    title: "feat(projects): Croisette.cc team roster + LinkedIn icon (recover stacked merges)"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/41"
+    state: merged
+    date: 2026-05-07
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 40
+    title: "feat(projects): support linkedin_url + add Croisette announcement"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/40"
+    state: merged
+    date: 2026-05-07
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 39
+    title: "fix(projects): fill in remaining Croisette.cc teammates"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/39"
+    state: merged
+    date: 2026-05-07
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 38
+    title: "feat(projects): add Croisette.cc — ETHGlobal Cannes 2026 winner"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/38"
+    state: merged
+    date: 2026-05-07
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 36
+    title: "feat(cv): add languages and grants & awards sections"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/36"
+    state: merged
+    date: 2026-05-07
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 37
+    title: "fix(cv): drop status pills + correct grant date ranges"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/37"
+    state: merged
+    date: 2026-05-07
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 34
+    title: "feat(cv): add professional experience section with tag filter"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/34"
+    state: merged
+    date: 2026-05-07
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 35
+    title: "feat(cv): add education section with subject-domain tag filter"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/35"
+    state: merged
+    date: 2026-05-07
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 33
+    title: "chore(docker): pin Ruby to 3.3-slim"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/33"
+    state: merged
+    date: 2026-05-06
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 31
+    title: "feat(/research/): rename publications page + add Academic Service section"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/31"
+    state: merged
+    date: 2026-05-04
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 32
+    title: "style(cv): prettier wrap on service include"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/32"
+    state: merged
+    date: 2026-05-04
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 29
+    title: "test(e2e+perf+python): Playwright + Lighthouse CI + pytest"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/29"
+    state: merged
+    date: 2026-05-04
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 30
+    title: "fix(test): contributions schema + pr-filter spec for post-PR-#22 reality"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/30"
+    state: merged
+    date: 2026-05-04
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 19
+    title: "test(e2e+perf+python): Playwright + Lighthouse CI + pytest"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/19"
+    state: closed
+    date: 2026-05-04
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 28
+    title: "test(content): rspec content + a11y + regression specs against built site"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/28"
+    state: merged
+    date: 2026-05-04
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 17
+    title: "test(content): rspec content + a11y + regression specs against built site"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/17"
+    state: closed
+    date: 2026-05-04
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 16
+    title: "test(ci): fast-lane validation — schemas + strict build + html-proofer + hygiene"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/16"
+    state: merged
+    date: 2026-05-04
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 25
+    title: "chore(ci): migrate refresh-ethernaut to App-token + SHA-pinned actions"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/25"
+    state: merged
+    date: 2026-05-04
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 27
+    title: "chore(ci): migrate refresh-contributions to App-token (stacked on #25)"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/27"
+    state: merged
+    date: 2026-05-04
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 26
+    title: "style(contributions): wrap long li attributes for prettier"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/26"
+    state: merged
+    date: 2026-05-04
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 24
+    title: "chore(contributions): move DataVisualizationInLinguistics out of OWNED_REPOS"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/24"
+    state: merged
+    date: 2026-05-03
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 23
+    title: "chore(contributions): move DataVisualizationInLinguistics out of OWNED_REPOS"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/23"
+    state: merged
+    date: 2026-05-03
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 22
+    title: "feat(/github/): scope filter (own vs external) + swap PR-state colors"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/22"
+    state: merged
+    date: 2026-05-03
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 20
+    title: "Auto-refresh Ethernaut progress from on-chain events"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/20"
+    state: merged
+    date: 2026-04-16
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 18
+    title: "Update CV PDF"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/18"
+    state: merged
+    date: 2026-04-16
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 15
+    title: "fix(/github/): restore heatmap rendering after Prettier reflow"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/15"
+    state: merged
+    date: 2026-04-14
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 14
+    title: "fix(ci): unblock Prettier workflow"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/14"
+    state: merged
+    date: 2026-04-14
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 13
+    title: "ux: site-wide polish (about / security / cv + typography + tooltips)"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/13"
+    state: merged
+    date: 2026-04-14
+    category: portfolio
+    ownership: own
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 12
+    title: "ci: daily auto-refresh of _data/contributions.yml"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/12"
+    state: merged
+    date: 2026-04-14
+    category: portfolio
+    ownership: own
   - repo: "GianfrancoBazzani/evm-storage.codes"
     pr: 76
     title: "💅 style: confirm copy in share button tooltip"
@@ -20,6 +1031,7 @@ contributions:
     state: merged
     date: 2026-04-14
     category: blockchain
+    ownership: external
   - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
     pr: 11
     title: "rename: activity → github (label + URL)"
@@ -27,6 +1039,7 @@ contributions:
     state: merged
     date: 2026-04-14
     category: portfolio
+    ownership: own
   - repo: "GianfrancoBazzani/evm-storage.codes"
     pr: 75
     title: "🔨 fix: link to Sourcify's new APIv2 verifier UI"
@@ -34,6 +1047,7 @@ contributions:
     state: merged
     date: 2026-04-14
     category: blockchain
+    ownership: external
   - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
     pr: 10
     title: "feat: populate Cyfrin certifications + expand /security/ contributions"
@@ -41,6 +1055,7 @@ contributions:
     state: merged
     date: 2026-04-14
     category: portfolio
+    ownership: own
   - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
     pr: 9
     title: "feat: refine /security/ with certifications section + compact CTF tiles"
@@ -48,6 +1063,7 @@ contributions:
     state: merged
     date: 2026-04-14
     category: portfolio
+    ownership: own
   - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
     pr: 8
     title: "feat: add /security/ page with audits + CTF tracker"
@@ -55,20 +1071,7 @@ contributions:
     state: merged
     date: 2026-04-14
     category: portfolio
-  - repo: "0xAdriaTorralba/wiki-xines"
-    pr: 38
-    title: "feat: multi-block level toggle and union active state in editor toolbar"
-    url: "https://github.com/0xAdriaTorralba/wiki-xines/pull/38"
-    state: merged
-    date: 2026-04-07
-    category: projects
-  - repo: "0xAdriaTorralba/wiki-xines"
-    pr: 44
-    title: "feat: expand Chinese converter button labels with two-line layout"
-    url: "https://github.com/0xAdriaTorralba/wiki-xines/pull/44"
-    state: merged
-    date: 2026-04-07
-    category: projects
+    ownership: own
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 38
     title: "feat: markdown table rendering in chat"
@@ -76,6 +1079,7 @@ contributions:
     state: merged
     date: 2026-04-05
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 34
     title: "feat: make logo link to landing page"
@@ -83,6 +1087,7 @@ contributions:
     state: merged
     date: 2026-04-05
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 31
     title: "Add unique identifier to the user as the 8 bytes of the hash of the email"
@@ -90,6 +1095,7 @@ contributions:
     state: merged
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 29
     title: "style: onboarding styling consistency and chat legibility"
@@ -97,6 +1103,7 @@ contributions:
     state: merged
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 28
     title: "feat: advisor sidebar with animated reveal in onboarding chat"
@@ -104,6 +1111,7 @@ contributions:
     state: merged
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 24
     title: "feat: portfolio chat redesign with split layout and summary panel"
@@ -111,6 +1119,7 @@ contributions:
     state: closed
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 17
     title: "Rework understanding-costs skill"
@@ -118,6 +1127,7 @@ contributions:
     state: merged
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 15
     title: "Rework risk-mindset skill"
@@ -125,6 +1135,7 @@ contributions:
     state: merged
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 14
     title: "Rework portfolio-allocation skill"
@@ -132,6 +1143,7 @@ contributions:
     state: merged
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 13
     title: "Rework investment-strategy skill"
@@ -139,6 +1151,7 @@ contributions:
     state: merged
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 12
     title: "Rework investing-fundamentals skill"
@@ -146,6 +1159,7 @@ contributions:
     state: merged
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 10
     title: "Rework fire-calculator skill"
@@ -153,6 +1167,7 @@ contributions:
     state: merged
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 9
     title: "Rework cash-emergency-fund skill for clarity and consistency"
@@ -160,6 +1175,7 @@ contributions:
     state: merged
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 3
     title: "Integrate financial advisor aigent"
@@ -167,6 +1183,7 @@ contributions:
     state: merged
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 18
     title: "Update footer copyright to 2026 and rebrand to Croisette"
@@ -174,6 +1191,7 @@ contributions:
     state: merged
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 5
     title: "Fix agent options format and remove incorrect frontend defaults"
@@ -181,6 +1199,7 @@ contributions:
     state: closed
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 8
     title: "Rework cash-emergency-fund skill"
@@ -188,6 +1207,7 @@ contributions:
     state: closed
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
     pr: 7
     title: "Implement talks page with detailed entries and thumbnails"
@@ -195,6 +1215,7 @@ contributions:
     state: merged
     date: 2026-04-02
     category: portfolio
+    ownership: own
   - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
     pr: 6
     title: "Add slides URLs, year grouping, and new thumbnails for talks"
@@ -202,6 +1223,7 @@ contributions:
     state: merged
     date: 2026-03-29
     category: portfolio
+    ownership: own
   - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
     pr: 5
     title: "Add 4 new talks and update thumbnails"
@@ -209,6 +1231,7 @@ contributions:
     state: merged
     date: 2026-03-29
     category: portfolio
+    ownership: own
   - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
     pr: 4
     title: "Implement talks page with 7 detailed entries"
@@ -216,6 +1239,7 @@ contributions:
     state: merged
     date: 2026-03-29
     category: portfolio
+    ownership: own
   - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
     pr: 3
     title: "Add projects page, new publications, and site updates"
@@ -223,6 +1247,7 @@ contributions:
     state: merged
     date: 2026-03-29
     category: portfolio
+    ownership: own
   - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
     pr: 2
     title: "Add zkEVM public dataset paper to publications"
@@ -230,6 +1255,7 @@ contributions:
     state: merged
     date: 2026-03-18
     category: portfolio
+    ownership: own
   - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
     pr: 1
     title: "Redesign navbar, simplify CV, update about & publications"
@@ -237,55 +1263,7 @@ contributions:
     state: merged
     date: 2026-03-18
     category: portfolio
-  - repo: "0xAdriaTorralba/pedal-ios"
-    pr: 2
-    title: "feat: accordion-style favorites view with expand/collapse per group"
-    url: "https://github.com/0xAdriaTorralba/pedal-ios/pull/2"
-    state: merged
-    date: 2026-03-11
-    category: projects
-  - repo: "0xAdriaTorralba/pedal-ios"
-    pr: 3
-    title: "Feat/map refactor providers zlayer dropdown"
-    url: "https://github.com/0xAdriaTorralba/pedal-ios/pull/3"
-    state: merged
-    date: 2026-03-11
-    category: projects
-  - repo: "0xAdriaTorralba/pedal-ios"
-    pr: 1
-    title: "Feat/multi city network support"
-    url: "https://github.com/0xAdriaTorralba/pedal-ios/pull/1"
-    state: merged
-    date: 2026-03-10
-    category: projects
-  - repo: "0xAdriaTorralba/wiki-xines"
-    pr: 37
-    title: "fix: PDF print — strip ¶ from citation, hide overlays, restore badges…"
-    url: "https://github.com/0xAdriaTorralba/wiki-xines/pull/37"
-    state: merged
-    date: 2026-03-08
-    category: projects
-  - repo: "0xAdriaTorralba/wiki-xines"
-    pr: 35
-    title: "feat: add Playwright E2E test suite with GitHub Actions CI"
-    url: "https://github.com/0xAdriaTorralba/wiki-xines/pull/35"
-    state: merged
-    date: 2026-03-08
-    category: projects
-  - repo: "0xAdriaTorralba/wiki-xines"
-    pr: 33
-    title: "Add scripts into visual editor, fix level assigning and filtering, and first contact form"
-    url: "https://github.com/0xAdriaTorralba/wiki-xines/pull/33"
-    state: merged
-    date: 2026-03-07
-    category: projects
-  - repo: "0xAdriaTorralba/wiki-xines"
-    pr: 15
-    title: "Fix not working local deployment"
-    url: "https://github.com/0xAdriaTorralba/wiki-xines/pull/15"
-    state: merged
-    date: 2026-01-07
-    category: projects
+    ownership: own
   - repo: "ethproofs/ethproofs"
     pr: 554
     title: "feat: add enhanced visualization with pie charts and filters"
@@ -293,6 +1271,7 @@ contributions:
     state: closed
     date: 2025-11-23
     category: blockchain
+    ownership: external
   - repo: "thom1606/Astrix"
     pr: 5
     title: "Add WezTerm support"
@@ -300,6 +1279,7 @@ contributions:
     state: merged
     date: 2025-05-06
     category: tooling
+    ownership: external
   - repo: "lambdaclass/lambdaworks"
     pr: 913
     title: "Add explicit drop of `toxic_waste` once SRS is generated"
@@ -307,6 +1287,7 @@ contributions:
     state: closed
     date: 2025-04-24
     category: blockchain
+    ownership: external
   - repo: "alshedivat/al-folio"
     pr: 2705
     title: "Additional instructions for Apple Silicon Users"
@@ -314,6 +1295,7 @@ contributions:
     state: closed
     date: 2024-11-28
     category: tooling
+    ownership: external
   - repo: "delegative/ui"
     pr: 2
     title: "Eas scripts"
@@ -321,6 +1303,7 @@ contributions:
     state: closed
     date: 2024-09-18
     category: blockchain
+    ownership: external
   - repo: "0xAdriaTorralba/DataVisualizationInLinguistics"
     pr: 31
     title: "Revert 'TD: restructure code in Hierarchical Layout'"
@@ -328,6 +1311,7 @@ contributions:
     state: closed
     date: 2024-09-18
     category: academic
+    ownership: external
   - repo: "0xPolygon/zkevm-prover"
     pr: 830
     title: "Update parameters to fork 9"
@@ -335,6 +1319,7 @@ contributions:
     state: merged
     date: 2024-04-03
     category: blockchain
+    ownership: external
   - repo: "zkbarcelona/web"
     pr: 5
     title: ":sparkles: Add registration section, add footer, replaced Google Maps…"
@@ -342,6 +1327,7 @@ contributions:
     state: merged
     date: 2024-03-07
     category: blockchain
+    ownership: external
   - repo: "zkbarcelona/web"
     pr: 1
     title: ":memo: Add content to website"
@@ -349,6 +1335,7 @@ contributions:
     state: merged
     date: 2024-02-28
     category: blockchain
+    ownership: external
   - repo: "mailgun/mailgun-ruby"
     pr: 220
     title: "Add success method in Response.rb"
@@ -356,6 +1343,7 @@ contributions:
     state: merged
     date: 2023-09-24
     category: tooling
+    ownership: external
   - repo: "delegative/ui"
     pr: 1
     title: "Add EAS Scripts for get attestation, make on chain and off chain atte…"
@@ -363,6 +1351,7 @@ contributions:
     state: merged
     date: 2023-07-22
     category: blockchain
+    ownership: external
   - repo: "hasselalcala/proofID"
     pr: 1
     title: "Update README.md"
@@ -370,6 +1359,7 @@ contributions:
     state: merged
     date: 2022-09-18
     category: blockchain
+    ownership: external
   - repo: "0xAdriaTorralba/DataVisualizationInLinguistics"
     pr: 36
     title: "Force edge width and curves"
@@ -377,6 +1367,7 @@ contributions:
     state: merged
     date: 2021-10-20
     category: academic
+    ownership: external
   - repo: "0xAdriaTorralba/DataVisualizationInLinguistics"
     pr: 6
     title: "Refactoring load data engine"
@@ -384,69 +1375,63 @@ contributions:
     state: merged
     date: 2021-03-02
     category: academic
-  - repo: "ADS2020UB/ADS-4"
-    pr: 86
-    title: "US-6; Some fixes"
-    url: "https://github.com/ADS2020UB/ADS-4/pull/86"
-    state: merged
-    date: 2020-12-16
-    category: academic
-  - repo: "ADS2020UB/ADS-4"
-    pr: 83
-    title: "Features/us 6 trip planner part 2"
-    url: "https://github.com/ADS2020UB/ADS-4/pull/83"
-    state: closed
-    date: 2020-12-15
-    category: academic
-  - repo: "ADS2020UB/ADS-4"
-    pr: 77
-    title: "US-6; Trip planner page part 2 WIP, missing center the columns in htm…"
-    url: "https://github.com/ADS2020UB/ADS-4/pull/77"
-    state: merged
-    date: 2020-12-15
-    category: academic
-  - repo: "ADS2020UB/ADS-4"
-    pr: 74
-    title: "Features/us 6 trip planner part 1"
-    url: "https://github.com/ADS2020UB/ADS-4/pull/74"
-    state: merged
-    date: 2020-12-13
-    category: academic
-  - repo: "ADS2020UB/ADS-4"
-    pr: 72
-    title: "US-11; map on profile page WIP"
-    url: "https://github.com/ADS2020UB/ADS-4/pull/72"
-    state: merged
-    date: 2020-12-11
-    category: academic
-  - repo: "ADS2020UB/ADS-4"
-    pr: 43
-    title: "US-2; first version of profile page, missing editable latitude and lo…"
-    url: "https://github.com/ADS2020UB/ADS-4/pull/43"
-    state: merged
-    date: 2020-12-01
-    category: academic
-  - repo: "ADS2020UB/ADS-4"
-    pr: 41
-    title: "US-2: first version of Profile class in models"
-    url: "https://github.com/ADS2020UB/ADS-4/pull/41"
-    state: merged
-    date: 2020-11-29
-    category: academic
-  - repo: "ADS2020UB/ADS-4"
-    pr: 17
-    title: "US-3: implemented connection and basic visualization of data retrieve…"
-    url: "https://github.com/ADS2020UB/ADS-4/pull/17"
-    state: merged
-    date: 2020-11-12
-    category: academic
-  - repo: "ADS2020UB/ADS-4"
-    pr: 16
-    title: "US-1: Set up Django project and its file structure"
-    url: "https://github.com/ADS2020UB/ADS-4/pull/16"
-    state: merged
-    date: 2020-11-11
-    category: academic
+    ownership: external
+  - repo: "InsaneArts/atlas"
+    pr: 119
+    title: "fix(logout): say when macOS still lists the helper as logged in"
+    url: "https://github.com/InsaneArts/atlas/pull/119"
+    state: open
+    date: 2026-12-28
+    category: tooling
+    ownership: external
+  - repo: "linearmouse/linearmouse"
+    pr: 1591
+    title: "Pinch zoom with a side wheel without holding a modifier key"
+    url: "https://github.com/linearmouse/linearmouse/pull/1591"
+    state: open
+    date: 2026-12-27
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 25
+    title: "New icon for the website, the iOS app and the Mac app"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/25"
+    state: open
+    date: 2026-12-17
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/openzeppelin-contracts"
+    pr: 2
+    title: "Add ERC-7535 Native Asset Vault as an ERC-4626 extension"
+    url: "https://github.com/0xAdriaTorralba/openzeppelin-contracts/pull/2"
+    state: open
+    date: 2026-06-17
+    category: tooling
+    ownership: external
+  - repo: "GianfrancoBazzani/cripto-nuvis-collection"
+    pr: 9
+    title: "feat(nft): personalize wedding-attendee NFT metadata"
+    url: "https://github.com/GianfrancoBazzani/cripto-nuvis-collection/pull/9"
+    state: open
+    date: 2026-06-16
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/openzeppelin-contracts"
+    pr: 1
+    title: "Add ERC-7535 Native Asset Tokenized Vault"
+    url: "https://github.com/0xAdriaTorralba/openzeppelin-contracts/pull/1"
+    state: open
+    date: 2026-05-27
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
+    pr: 21
+    title: "Balatro-style 3D card showcase at /showcase/"
+    url: "https://github.com/0xAdriaTorralba/0xAdriaTorralba.github.io/pull/21"
+    state: open
+    date: 2026-04-17
+    category: portfolio
+    ownership: own
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 45
     title: "feat: portfolio visualization dashboard"
@@ -454,6 +1439,7 @@ contributions:
     state: open
     date: 2026-04-05
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 42
     title: "feat: per-user agent provisioning with portfolio bridge"
@@ -461,6 +1447,7 @@ contributions:
     state: open
     date: 2026-04-05
     category: ai
+    ownership: external
   - repo: "GianfrancoBazzani/croisette.cc"
     pr: 32
     title: "feat: portfolio dashboard page with mock data"
@@ -468,6 +1455,7 @@ contributions:
     state: open
     date: 2026-04-04
     category: ai
+    ownership: external
   - repo: "RavuAlHemio/poxymeter"
     pr: 2
     title: "Fix wrong checksum check, add printlns for verbose errors"
@@ -475,3 +1463,4 @@ contributions:
     state: open
     date: 2024-09-09
     category: tooling
+    ownership: external

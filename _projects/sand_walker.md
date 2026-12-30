@@ -13,7 +13,7 @@ tags: [security, ctf, starknet, cairo]
 
 **The Sand Walker** is a community-driven StarkNet cybersecurity wargame built at [EthPrague 2023](https://ethprague.com), inspired by OpenZeppelin's [The Ethernaut](https://ethernaut.openzeppelin.com/). The project adapts the Capture The Flag (CTF) format for **Cairo 1** smart contracts deployed on StarkNet.
 
-Each level presents a Cairo smart contract with a vulnerability or puzzle. Players must analyse the contract, find the exploit, and call the right functions to "pwn" it. The live version is available at [sandwalker.xyz](https://sandwalker.xyz).
+Each level presents a Cairo smart contract with a vulnerability or puzzle. Players must analyse the contract, find the exploit, and call the right functions to "pwn" it.
 
 ## Team
 
@@ -38,4 +38,3 @@ Built with [Marina Cebotari](https://twitter.com/MarinaCebotari), [GianfrancoBaz
 ## Links
 
 - Devfolio submission: [devfolio.co/projects/the-sand-walker-9191](https://devfolio.co/projects/the-sand-walker-9191)
-- Live game: [sandwalker.xyz](https://sandwalker.xyz)

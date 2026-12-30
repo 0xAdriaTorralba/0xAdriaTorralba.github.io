@@ -84,6 +84,8 @@
       <a href="https://www.wikidata.org/wiki/{{ social[1] }}" title="Wikidata"><i class="fa-solid fa-barcode"></i></a>
     {% when 'wikipedia_id' %}
       <a href="https://wikipedia.org/wiki/User:{{ social[1] }}" title="Wikipedia"><i class="fa-brands fa-wikipedia-w"></i></a>
+    {% when 'wos_researcher_id' %}
+      <a href="https://www.webofscience.com/wos/author/record/{{ social[1] }}" title="Web of Science"><i class="ai ai-clarivate"></i></a>
     {% when 'work_url' %}
       <a href="{{ social[1] }}" title="Work"><i class="fa-solid fa-briefcase"></i></a>
     {% when 'x_username' %}

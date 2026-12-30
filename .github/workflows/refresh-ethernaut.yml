@@ -1,4 +1,4 @@
-name: Refresh Ethernaut progress
+name: refresh-ethernaut-progress
 
 on:
   schedule:
@@ -7,8 +7,9 @@ on:
     - cron: "37 7 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
+# Default-deny. The job-scoped App installation token (below) is what
+# actually has write access; nothing should fall back to GITHUB_TOKEN.
+permissions: {}
 
 concurrency:
   group: refresh-ethernaut
@@ -18,14 +19,26 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     env:
-      SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL || 'https://sepolia.gateway.tenderly.co' }}
+      # Optional. When unset, the script reads logs from the Blockscout
+      # Sepolia API; public JSON-RPC gateways cap eth_getLogs ranges.
+      SEPOLIA_RPC_URL: ${{ secrets.SEPOLIA_RPC_URL }}
 
     steps:
+      - name: Mint App installation token
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ secrets.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          repositories: 0xAdriaTorralba.github.io
+
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.11"
 
@@ -38,14 +51,14 @@ jobs:
             --player 0x295F3Fe50eFB4b05C966C7399DC3d7d1438353Ad \
             --output _data/ctf_progress.yml
 
-      - name: Commit if changed
+      - name: Commit and push if changed
         run: |
           if git diff --quiet -- _data/ctf_progress.yml; then
             echo "ctf_progress.yml unchanged — nothing to commit."
             exit 0
           fi
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name  "personal-website-bot[bot]"
+          git config user.email "personal-website-bot[bot]@users.noreply.github.com"
           git add _data/ctf_progress.yml
           git commit -m "chore(data): refresh ethernaut progress"
-          git push
+          git push origin HEAD:main

@@ -18,7 +18,6 @@ on:
       - "Gemfile"
       - "Gemfile.lock"
       - "!.github/workflows/axe.yml"
-      - "!.github/workflows/broken-links.yml"
       - "!.github/workflows/deploy-docker-tag.yml"
       - "!.github/workflows/deploy-image.yml"
       - "!.github/workflows/docker-slim.yml"
@@ -47,7 +46,6 @@ on:
       - "Gemfile"
       - "Gemfile.lock"
       - "!.github/workflows/axe.yml"
-      - "!.github/workflows/broken-links.yml"
       - "!.github/workflows/deploy-docker-tag.yml"
       - "!.github/workflows/deploy-image.yml"
       - "!.github/workflows/docker-slim.yml"
@@ -64,23 +62,38 @@ on:
 permissions:
   contents: write
 
+# A newer push to a pull request stops the older run. A deploy that started always finishes.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  deploy:
+  build-strict:
+    name: Build (strict) + html-proofer
     # available images: https://github.com/actions/runner-images#available-images
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3.5"
+          ruby-version: "3.3"
           bundler-cache: true
+
+      - name: Install test gems
+        run: |
+          bundle config set --local with 'test'
+          bundle install
+
       - name: Setup Python 🐍
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-          cache: "pip" # caching pip dependencies
+          cache: "pip"
+
       - name: Update _config.yml ⚙️
         uses: fjogeleit/yaml-update-action@main
         with:
@@ -88,18 +101,73 @@ jobs:
           valueFile: "_config.yml"
           propertyPath: "giscus.repo"
           value: ${{ github.repository }}
-      - name: Install and Build 🔧
+
+      - name: Build strict 🔧
+        # `shell: bash` turns on pipefail, so a failed build is not hidden by `tee`.
+        shell: bash
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
           pip3 install --upgrade nbconvert
           export JEKYLL_ENV=production
-          bundle exec jekyll build
+          bundle exec jekyll build --strict_front_matter --trace --destination _site 2>&1 | tee build.log
+          if grep -E 'Liquid (Warning|Error)|Could not find document|Tag was never closed' build.log; then
+            echo "::error::Jekyll build surfaced Liquid warnings/errors — see log above."
+            exit 1
+          fi
+
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
-      - name: Deploy 🚀
+
+      - name: Content + regression + a11y specs (rspec)
+        env:
+          SITE_DIR: _site
+        run: bundle exec rspec spec/
+
+      - name: html-proofer (internal)
+        # Theme-wide relaxations (pre-existing patterns inherited from al-folio):
+        #   --allow-missing-href     → social-icon <a> tags in the footer render
+        #                              with empty href when a social isn't configured
+        #   --ignore-missing-alt     → _projects/ and _talks/ gallery include doesn't
+        #                              emit alt text. PR B adds stricter per-page
+        #                              rspec specs on /security/, /github/, /cv/.
+        #   --ignore-urls 'giscus'  → giscus noscript fallback link is hardcoded
+        #                              http://giscus.app/?ref_noscript in the theme.
+        run: |
+          bundle exec htmlproofer _site \
+            --disable-external \
+            --checks Links,Images,Scripts,OpenGraph \
+            --allow-missing-href \
+            --ignore-missing-alt \
+            --ignore-urls 'http://giscus.app/?ref_noscript' \
+            --hydra '{"max_concurrency":5}'
+
+      - name: Upload built site
         if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v6
+        with:
+          name: _site
+          path: _site
+          retention-days: 3
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build-strict
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v5
+
+      - name: Download built site
+        uses: actions/download-artifact@v7
+        with:
+          name: _site
+          path: _site
+
+      - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: _site
