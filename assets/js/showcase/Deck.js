@@ -3,14 +3,15 @@ import { Card } from "./Card.js";
 export const DeckState = { INTRO: 0, SPREAD: 1, FOCUS: 2, CAROUSEL: 3 };
 
 export class Deck {
-  constructor(projects, scene, { mobile = false } = {}) {
+  constructor(projects, scene, { mobile = false, reducedMotion = false } = {}) {
     this.cards = [];
     this.scene = scene;
     this.state = DeckState.INTRO;
     this.focusedIndex = -1;
     this.carouselIndex = 0;
     this._carouselOffset = 0;
-    this.mobile = mobile;
+    this.homeState = mobile ? DeckState.CAROUSEL : DeckState.SPREAD;
+    this.reducedMotion = reducedMotion;
 
     projects.forEach((proj, i) => {
       const card = new Card(proj, i);
@@ -19,10 +20,7 @@ export class Deck {
     });
 
     this._layoutIntro();
-    this._spreadTimer = setTimeout(
-      () => this.transitionTo(mobile ? DeckState.CAROUSEL : DeckState.SPREAD),
-      800,
-    );
+    this._spreadTimer = setTimeout(() => this.transitionTo(this.homeState), 800);
   }
 
   _layoutIntro() {
@@ -65,7 +63,7 @@ export class Deck {
             rotZ: offset * 0.1,
             opacity: 0.3,
           },
-          dist * 30,
+          dist * 30
         );
       }
     });
@@ -111,8 +109,8 @@ export class Deck {
       rotZ: mesh.rotation.z,
       rotY: mesh.rotation.y,
     };
-    const duration = 700;
-    const startTime = performance.now() + delay;
+    const duration = this.reducedMotion ? 0 : 700;
+    const startTime = performance.now() + (this.reducedMotion ? 0 : delay);
 
     card._anim = { start, target, startTime, duration };
   }
@@ -121,7 +119,12 @@ export class Deck {
     this.state = state;
     this.focusedIndex = focusIndex;
     // Reset wobble base positions
-    this.cards.forEach((c) => { c._spreadRotZ = null; c._spreadY = null; c._spreadX = null; c._spreadZ = null; });
+    this.cards.forEach((c) => {
+      c._spreadRotZ = null;
+      c._spreadY = null;
+      c._spreadX = null;
+      c._spreadZ = null;
+    });
 
     if (state === DeckState.SPREAD) {
       this._layoutSpread();
@@ -138,6 +141,7 @@ export class Deck {
 
   update(time, dt) {
     const now = performance.now();
+    if (this.reducedMotion) time = 0; // freezes the idle float and the light streak
 
     this.cards.forEach((card) => {
       card.update(time, dt);

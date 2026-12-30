@@ -3,10 +3,22 @@
   <head>
     {% include head.liquid %}
     <style>
+      /* The footer takes its own row, so it cannot cover the detail panel. */
+      body {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        height: 100dvh;
+        padding-bottom: 0;
+      }
+      footer.fixed-bottom {
+        position: static;
+      }
       .showcase-wrapper {
         position: relative;
+        flex: 1;
+        min-height: 0;
         width: 100%;
-        height: calc(100vh - 56px);
         overflow: hidden;
       }
       .showcase-wrapper canvas {
@@ -25,7 +37,10 @@
         opacity: 1;
         transition: opacity 0.4s ease;
       }
-      .showcase-loading.hidden { opacity: 0; pointer-events: none; }
+      .showcase-loading.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
 
       .showcase-detail {
         position: absolute;
@@ -40,7 +55,9 @@
         color: var(--global-text-color);
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.35s ease, transform 0.35s ease;
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
         z-index: 10;
       }
       .showcase-detail.visible {
@@ -93,8 +110,19 @@
           transform: translateY(0);
         }
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        .showcase-detail,
+        .showcase-loading {
+          transition: none;
+        }
+      }
     </style>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script
+      src="{{ site.third_party_libraries.three.url.js }}"
+      integrity="{{ site.third_party_libraries.three.integrity.js }}"
+      crossorigin="anonymous"
+    ></script>
   </head>
 
   <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
@@ -124,6 +152,7 @@
             "image": {% if p.img %}"{{ p.img | relative_url }}"{% else %}null{% endif %},
             "github": {{ p.github | jsonify }},
             "twitter": {{ p.twitter_url | jsonify }},
+            "linkedin": {{ p.linkedin_url | jsonify }},
             "demo": {{ p.demo_url | jsonify }}
           }{% unless forloop.last %},{% endunless %}
         {%- endfor -%}

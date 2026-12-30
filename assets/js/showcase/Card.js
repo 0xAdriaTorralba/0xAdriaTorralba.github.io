@@ -30,12 +30,7 @@ const uvGen = {
     ];
   },
   generateSideWallUV(_geo, verts, a, b, c, d) {
-    return [
-      new THREE.Vector2(0, 0),
-      new THREE.Vector2(1, 0),
-      new THREE.Vector2(1, 1),
-      new THREE.Vector2(0, 1),
-    ];
+    return [new THREE.Vector2(0, 0), new THREE.Vector2(1, 0), new THREE.Vector2(1, 1), new THREE.Vector2(0, 1)];
   },
 };
 
@@ -83,8 +78,27 @@ const cardPalettes = [
   { bg: ["#a21caf", "#4a044e"], accent: "#f0abfc" }, // magenta
 ];
 
-// Emoji per project (rendered via Twemoji CDN for cross-platform consistency)
-const cardIcons = ["⚡", "📱", "🗳️", "🏜️", "🐦", "📊", "🌀"];
+// Emoji per project page (rendered via Twemoji CDN for cross-platform consistency)
+const cardIcons = {
+  bicing_ios: "📱",
+  bike_vim_keybindings: "⌨️",
+  croisette_cc: "🏆",
+  data_vis_linguistics: "📊",
+  delegative: "🗳️",
+  fractal_explorer: "🌀",
+  raycast_bicing: "🚲",
+  raycast_extensions: "⚡",
+  sand_walker: "🏜️",
+  sis: "📝",
+  twitter_recsys: "🐦",
+  wiki_xines: "📖",
+};
+const defaultIcon = "🃏";
+
+function iconFor(url) {
+  const slug = url.split("/").filter(Boolean).pop();
+  return cardIcons[slug] || defaultIcon;
+}
 
 function emojiToTwemojiCodepoint(emoji) {
   // Strip variation selectors (U+FE0F) since Twemoji omits them in filenames
@@ -101,7 +115,7 @@ function twemojiUrl(emoji) {
   return `https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/72x72/${cp}.png`;
 }
 
-function generateCardTexture(title, index) {
+function generateCardTexture({ title, url }, index) {
   const w = 512;
   const h = Math.round(w * 1.4);
   const canvas = document.createElement("canvas");
@@ -186,7 +200,7 @@ function generateCardTexture(title, index) {
   tex.colorSpace = THREE.SRGBColorSpace;
 
   // Async-load Twemoji PNG — consistent emoji rendering across platforms
-  const icon = cardIcons[index % cardIcons.length];
+  const icon = iconFor(url);
   const img = new Image();
   img.crossOrigin = "anonymous";
   img.onload = () => {
@@ -267,7 +281,7 @@ export class Card {
         this.frontUniforms.uHasTexture.value = true;
       });
     } else {
-      const tex = generateCardTexture(projectData.title, index);
+      const tex = generateCardTexture(projectData, index);
       this.frontUniforms.uTexture.value = tex;
       this.frontUniforms.uHasTexture.value = true;
     }

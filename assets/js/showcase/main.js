@@ -6,7 +6,10 @@ const loading = document.getElementById("showcase-loading");
 
 // Guard: show error visually if something blows up
 window.addEventListener("error", (e) => {
-  if (loading) { loading.textContent = "Error: " + e.message; loading.classList.remove("hidden"); }
+  if (loading) {
+    loading.textContent = "Error: " + e.message;
+    loading.classList.remove("hidden");
+  }
 });
 const detailEl = document.getElementById("showcase-detail");
 const detailTitle = document.getElementById("showcase-detail-title");
@@ -58,6 +61,7 @@ const themeObserver = new MutationObserver(applyTheme);
 themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
 // ── Input state ───────────────────────────────────────────
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isMobile = "ontouchstart" in window || navigator.maxTouchPoints > 0;
 const mouse = new THREE.Vector2(0, 0);
 const raycaster = new THREE.Raycaster();
@@ -67,7 +71,7 @@ let hoveredCard = null;
 const gyro = { x: 0, y: 0, active: false };
 const gyroTarget = { x: 0, y: 0 };
 
-if (isMobile) {
+if (isMobile && !reducedMotion) {
   const gyroHandler = (e) => {
     if (e.beta == null || e.gamma == null) return;
     gyro.active = true;
@@ -78,7 +82,9 @@ if (isMobile) {
   const startGyro = () => {
     if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
       DeviceOrientationEvent.requestPermission()
-        .then((p) => { if (p === "granted") window.addEventListener("deviceorientation", gyroHandler); })
+        .then((p) => {
+          if (p === "granted") window.addEventListener("deviceorientation", gyroHandler);
+        })
         .catch(() => {});
     } else {
       window.addEventListener("deviceorientation", gyroHandler);
@@ -86,19 +92,22 @@ if (isMobile) {
   };
 
   // iOS requires user gesture — trigger on first touch
-  wrapper.addEventListener("touchstart", function onceGyro() {
-    startGyro();
-    wrapper.removeEventListener("touchstart", onceGyro);
-  }, { once: true });
+  wrapper.addEventListener(
+    "touchstart",
+    function onceGyro() {
+      startGyro();
+      wrapper.removeEventListener("touchstart", onceGyro);
+    },
+    { once: true }
+  );
 }
 
 // ── Deck ──────────────────────────────────────────────────
 const projects = window.__SHOWCASE_PROJECTS__ || [];
-deck = new Deck(projects, scene, { mobile: isMobile });
+deck = new Deck(projects, scene, { mobile: isMobile, reducedMotion });
 applyTheme();
 
 if (loading) loading.classList.add("hidden");
-
 
 wrapper.addEventListener("pointermove", (e) => {
   const rect = wrapper.getBoundingClientRect();
@@ -106,31 +115,37 @@ wrapper.addEventListener("pointermove", (e) => {
   mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 });
 
-// ── Mobile swipe + tap ────────────────────────────────────
-let tappedCard = null;
-const swipe = { startX: 0, startY: 0, startTime: 0, dragging: false };
+// ── Mobile swipe ────────────────────────────────────
+const swipe = { startX: 0, startY: 0, dragging: false };
 const SWIPE_THRESHOLD = 30; // px
 
 if (isMobile) {
-  wrapper.addEventListener("touchstart", (e) => {
-    const touch = e.touches[0];
-    swipe.startX = touch.clientX;
-    swipe.startY = touch.clientY;
-    swipe.startTime = performance.now();
-    swipe.dragging = true;
+  wrapper.addEventListener(
+    "touchstart",
+    (e) => {
+      const touch = e.touches[0];
+      swipe.startX = touch.clientX;
+      swipe.startY = touch.clientY;
+      swipe.dragging = true;
 
-    // Update mouse for raycasting
-    const rect = wrapper.getBoundingClientRect();
-    mouse.x = ((touch.clientX - rect.left) / rect.width) * 2 - 1;
-    mouse.y = -((touch.clientY - rect.top) / rect.height) * 2 + 1;
-  }, { passive: true });
+      // Update mouse for raycasting
+      const rect = wrapper.getBoundingClientRect();
+      mouse.x = ((touch.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((touch.clientY - rect.top) / rect.height) * 2 + 1;
+    },
+    { passive: true }
+  );
 
-  wrapper.addEventListener("touchmove", (e) => {
-    if (!swipe.dragging || deck.state !== DeckState.CAROUSEL) return;
-    const dx = e.touches[0].clientX - swipe.startX;
-    // Live drag offset: fraction of screen width → fraction of card spacing
-    deck.setCarouselDragOffset(dx / wrapper.clientWidth * 2);
-  }, { passive: true });
+  wrapper.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!swipe.dragging || deck.state !== DeckState.CAROUSEL) return;
+      const dx = e.touches[0].clientX - swipe.startX;
+      // Live drag offset: fraction of screen width → fraction of card spacing
+      deck.setCarouselDragOffset((dx / wrapper.clientWidth) * 2);
+    },
+    { passive: true }
+  );
 
   wrapper.addEventListener("touchend", (e) => {
     if (!swipe.dragging) return;
@@ -139,7 +154,6 @@ if (isMobile) {
     const touch = e.changedTouches[0];
     const dx = touch.clientX - swipe.startX;
     const dy = touch.clientY - swipe.startY;
-    const elapsed = performance.now() - swipe.startTime;
     const absDx = Math.abs(dx);
     const absDy = Math.abs(dy);
 
@@ -149,9 +163,6 @@ if (isMobile) {
     if (deck.state === DeckState.CAROUSEL && absDx > SWIPE_THRESHOLD && absDx > absDy) {
       // Horizontal swipe → navigate carousel
       deck.carouselNav(dx < 0 ? 1 : -1);
-    } else if (absDx < 15 && absDy < 15 && elapsed < 300) {
-      // Tap (not a swipe)
-      handleMobileTap();
     }
   });
 }
@@ -206,42 +217,29 @@ function updateHover() {
   }
 }
 
-// ── Mobile tap interaction ────────────────────────────────
-function handleMobileTap() {
-  if (!isMobile || deck.state === DeckState.INTRO) return;
-
-  if (deck.state === DeckState.CAROUSEL) {
-    // Tap current card → focus + detail
-    const current = deck.cards[deck.carouselIndex];
-    if (current) {
-      deck.transitionTo(DeckState.FOCUS, deck.carouselIndex);
-      showDetail(current.data);
-    }
-  } else if (deck.state === DeckState.FOCUS) {
-    // Tap → back to carousel
-    deck.transitionTo(DeckState.CAROUSEL);
-    hideDetail();
+// ── Click / tap → Focus / Unfocus ─────────────────────────
+// Taps arrive here as clicks too. Acting on touchend would hide the panel
+// before the browser delivers the click to the link under the finger.
+wrapper.addEventListener("click", (e) => {
+  if (detailEl && detailEl.contains(e.target)) return;
+  if (deck.state === DeckState.FOCUS) {
+    closeDetail();
+    return;
   }
-}
 
-// ── Click → Focus / Unfocus ───────────────────────────────
-wrapper.addEventListener("click", () => {
-  if (isMobile) return; // mobile uses touchend handler
-  if (deck.state === DeckState.SPREAD && hoveredCard) {
-    const idx = deck.cards.indexOf(hoveredCard);
-    deck.transitionTo(DeckState.FOCUS, idx);
-    showDetail(hoveredCard.data);
-  } else if (deck.state === DeckState.FOCUS) {
-    deck.transitionTo(DeckState.SPREAD);
-    hideDetail();
-  }
+  let card = null;
+  if (deck.state === DeckState.SPREAD) card = hoveredCard;
+  else if (deck.state === DeckState.CAROUSEL) card = deck.cards[deck.carouselIndex];
+  if (!card) return;
+
+  deck.transitionTo(DeckState.FOCUS, deck.cards.indexOf(card));
+  showDetail(card.data);
 });
 
 if (detailClose) {
   detailClose.addEventListener("click", (e) => {
     e.stopPropagation();
-    deck.transitionTo(DeckState.SPREAD);
-    hideDetail();
+    closeDetail();
   });
 }
 
@@ -262,6 +260,9 @@ function showDetail(data) {
   if (data.twitter) {
     detailLinks.innerHTML += `<a href="${data.twitter}" target="_blank" rel="noopener" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>`;
   }
+  if (data.linkedin) {
+    detailLinks.innerHTML += `<a href="${data.linkedin}" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>`;
+  }
   if (data.url) {
     detailLinks.innerHTML += `<a href="${data.url}" title="Details"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>`;
   }
@@ -269,7 +270,8 @@ function showDetail(data) {
   detailEl.classList.add("visible");
 }
 
-function hideDetail() {
+function closeDetail() {
+  deck.transitionTo(deck.homeState);
   if (detailEl) detailEl.classList.remove("visible");
 }
 
@@ -308,7 +310,7 @@ function animate(t) {
         card.mesh.rotation.x = gyro.y * 0.15;
       }
     });
-  } else {
+  } else if (!reducedMotion) {
     // Desktop mouse parallax
     camera.position.x = baseCamPos.x + mouse.x * parallaxStrength;
     camera.position.y = baseCamPos.y + mouse.y * parallaxStrength * 0.5;
