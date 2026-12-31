@@ -1,322 +1,246 @@
 import { Deck, DeckState } from "./Deck.js";
+import { CARD_H } from "./Card.js";
+import { backgroundVertex, backgroundFragment } from "./shaders/background.glsl.js";
 
 // ── DOM refs ──────────────────────────────────────────────
-const wrapper = document.getElementById("showcase-wrapper");
-const loading = document.getElementById("showcase-loading");
+const byId = (id) => document.getElementById(id);
+const wrapper = byId("showcase-wrapper");
+const loading = byId("showcase-loading");
+const nameTag = byId("showcase-name");
+const detail = byId("showcase-detail");
 
-// Guard: show error visually if something blows up
+// Guard: show the error on the page if something blows up
 window.addEventListener("error", (e) => {
-  if (loading) {
-    loading.textContent = "Error: " + e.message;
-    loading.classList.remove("hidden");
-  }
+  loading.textContent = "Error: " + e.message;
+  loading.classList.remove("hidden");
 });
-const detailEl = document.getElementById("showcase-detail");
-const detailTitle = document.getElementById("showcase-detail-title");
-const detailDate = document.getElementById("showcase-detail-date");
-const detailDesc = document.getElementById("showcase-detail-desc");
-const detailLinks = document.getElementById("showcase-detail-links");
-const detailClose = document.getElementById("showcase-detail-close");
 
-// ── Theme ─────────────────────────────────────────────────
-function readThemeColors() {
-  const s = getComputedStyle(document.documentElement);
-  return {
-    bg: s.getPropertyValue("--global-bg-color").trim(),
-    card: s.getPropertyValue("--global-card-bg-color").trim(),
-    theme: s.getPropertyValue("--global-theme-color").trim(),
-    text: s.getPropertyValue("--global-text-color").trim(),
-  };
-}
-
-// ── Three.js core ─────────────────────────────────────────
-const w = wrapper.clientWidth || window.innerWidth;
-const h = wrapper.clientHeight || window.innerHeight;
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
-camera.position.set(0, 0, 5);
-
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(w, h);
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-wrapper.appendChild(renderer.domElement);
-
-// Lights (needed for edge MeshBasicMaterial visibility; shaders ignore these)
-const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
-dirLight.position.set(2, 3, 4);
-scene.add(dirLight);
-scene.add(new THREE.AmbientLight(0xffffff, 0.5));
-
-let deck = null;
-
-function applyTheme() {
-  const colors = readThemeColors();
-  renderer.setClearColor(new THREE.Color(colors.bg));
-  if (deck) deck.setThemeColor(colors.theme);
-}
-
-const themeObserver = new MutationObserver(applyTheme);
-themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-
-// ── Input state ───────────────────────────────────────────
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isMobile = "ontouchstart" in window || navigator.maxTouchPoints > 0;
-const mouse = new THREE.Vector2(0, 0);
-const raycaster = new THREE.Raycaster();
-let hoveredCard = null;
+const panelBelow = window.matchMedia("(max-width: 768px)");
 
-// ── Gyroscope (mobile) ───────────────────────────────────
-const gyro = { x: 0, y: 0, active: false };
-const gyroTarget = { x: 0, y: 0 };
+// ── Three.js core ─────────────────────────────────────────
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+camera.position.z = 5;
 
-if (isMobile && !reducedMotion) {
-  const gyroHandler = (e) => {
-    if (e.beta == null || e.gamma == null) return;
-    gyro.active = true;
-    gyroTarget.x = Math.max(-1, Math.min(1, (e.gamma || 0) / 30));
-    gyroTarget.y = Math.max(-1, Math.min(1, ((e.beta || 0) - 45) / 30));
-  };
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+wrapper.appendChild(renderer.domElement);
 
-  const startGyro = () => {
-    if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-      DeviceOrientationEvent.requestPermission()
-        .then((p) => {
-          if (p === "granted") window.addEventListener("deviceorientation", gyroHandler);
-        })
-        .catch(() => {});
-    } else {
-      window.addEventListener("deviceorientation", gyroHandler);
-    }
-  };
-
-  // iOS requires user gesture — trigger on first touch
-  wrapper.addEventListener(
-    "touchstart",
-    function onceGyro() {
-      startGyro();
-      wrapper.removeEventListener("touchstart", onceGyro);
+// ── Background ────────────────────────────────────────────
+// Green felt in the light theme, red and blue paint in the dark one
+const tables = {
+  light: ["#3f7a63", "#356a56", "#4f8f75"],
+  dark: ["#b23a34", "#1f5f8f", "#16232b"],
+};
+const raw = (hex) => new THREE.Color().setStyle(hex, THREE.LinearSRGBColorSpace);
+const background = new THREE.Mesh(
+  new THREE.PlaneGeometry(2, 2),
+  new THREE.ShaderMaterial({
+    vertexShader: backgroundVertex,
+    fragmentShader: backgroundFragment,
+    uniforms: {
+      uSize: { value: new THREE.Vector2() },
+      uPixel: { value: 4 },
+      uTime: { value: 0 },
+      uColorA: { value: null },
+      uColorB: { value: null },
+      uColorC: { value: null },
     },
-    { once: true }
-  );
+    depthTest: false,
+    depthWrite: false,
+  })
+);
+background.frustumCulled = false;
+background.renderOrder = -1;
+scene.add(background);
+
+function applyTheme() {
+  const theme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  const [a, b, c] = tables[theme].map(raw);
+  Object.assign(background.material.uniforms, { uColorA: { value: a }, uColorB: { value: b }, uColorC: { value: c } });
 }
+applyTheme();
+new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
 // ── Deck ──────────────────────────────────────────────────
-const projects = window.__SHOWCASE_PROJECTS__ || [];
-deck = new Deck(projects, scene, { mobile: isMobile, reducedMotion });
-applyTheme();
+const deck = new Deck(window.__SHOWCASE_PROJECTS__ || [], scene, { mobile: isMobile, reducedMotion });
 
-if (loading) loading.classList.add("hidden");
+// The part of the view that the open panel leaves free, as fractions
+function freeSpace() {
+  if (!detail.classList.contains("visible")) return null;
+  return panelBelow.matches ? { w: 1, h: detail.offsetTop / wrapper.clientHeight } : { w: detail.offsetLeft / wrapper.clientWidth, h: 1 };
+}
+
+function resize() {
+  const w = wrapper.clientWidth;
+  const h = wrapper.clientHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+  renderer.getDrawingBufferSize(background.material.uniforms.uSize.value);
+  background.material.uniforms.uPixel.value = 4 * renderer.getPixelRatio();
+
+  const viewH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  deck.panel = freeSpace();
+  deck.setView(viewH * camera.aspect, viewH);
+}
+window.addEventListener("resize", resize);
+resize();
+deck.start();
+loading.classList.add("hidden");
+
+// ── Pointer ───────────────────────────────────────────────
+const mouse = new THREE.Vector2(9, 9); // outside the view until the pointer moves
+const raycaster = new THREE.Raycaster();
 
 wrapper.addEventListener("pointermove", (e) => {
   const rect = wrapper.getBoundingClientRect();
   mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
   mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 });
+wrapper.addEventListener("pointerleave", () => mouse.set(9, 9));
 
-// ── Mobile swipe ────────────────────────────────────
-const swipe = { startX: 0, startY: 0, dragging: false };
-const SWIPE_THRESHOLD = 30; // px
+function updateHover() {
+  if (isMobile || deck.state !== DeckState.SPREAD) return;
+  raycaster.setFromCamera(mouse, camera);
+  const hit = raycaster.intersectObjects(
+    deck.cards.map((c) => c.front),
+    false
+  )[0];
+  deck.setHovered(hit ? hit.object.userData.card : null);
+  if (hit) deck.pointer = { x: hit.uv.x - 0.5, y: hit.uv.y - 0.5 };
+  wrapper.style.cursor = hit ? "pointer" : "default";
+}
+
+// ── Swipe and gyroscope (touch) ───────────────────────────
+const gyro = { x: 0, y: 0 };
 
 if (isMobile) {
-  wrapper.addEventListener(
-    "touchstart",
-    (e) => {
-      const touch = e.touches[0];
-      swipe.startX = touch.clientX;
-      swipe.startY = touch.clientY;
-      swipe.dragging = true;
-
-      // Update mouse for raycasting
-      const rect = wrapper.getBoundingClientRect();
-      mouse.x = ((touch.clientX - rect.left) / rect.width) * 2 - 1;
-      mouse.y = -((touch.clientY - rect.top) / rect.height) * 2 + 1;
-    },
-    { passive: true }
-  );
-
+  const SWIPE_THRESHOLD = 30; // px
+  let start = null;
+  wrapper.addEventListener("touchstart", (e) => (start = e.touches[0]), { passive: true });
   wrapper.addEventListener(
     "touchmove",
     (e) => {
-      if (!swipe.dragging || deck.state !== DeckState.CAROUSEL) return;
-      const dx = e.touches[0].clientX - swipe.startX;
-      // Live drag offset: fraction of screen width → fraction of card spacing
-      deck.setCarouselDragOffset((dx / wrapper.clientWidth) * 2);
+      if (start && deck.state === DeckState.CAROUSEL) deck.dragOffset = ((e.touches[0].clientX - start.clientX) / wrapper.clientWidth) * deck.view.w;
     },
     { passive: true }
   );
-
+  wrapper.addEventListener("touchcancel", () => (deck.dragOffset = 0));
   wrapper.addEventListener("touchend", (e) => {
-    if (!swipe.dragging) return;
-    swipe.dragging = false;
-
-    const touch = e.changedTouches[0];
-    const dx = touch.clientX - swipe.startX;
-    const dy = touch.clientY - swipe.startY;
-    const absDx = Math.abs(dx);
-    const absDy = Math.abs(dy);
-
-    // Reset drag offset
-    deck.setCarouselDragOffset(0);
-
-    if (deck.state === DeckState.CAROUSEL && absDx > SWIPE_THRESHOLD && absDx > absDy) {
-      // Horizontal swipe → navigate carousel
-      deck.carouselNav(dx < 0 ? 1 : -1);
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    if (deck.state === DeckState.CAROUSEL) {
+      // Let go from where the finger left the cards
+      deck.cards.forEach((card) => (card.pos.x += deck.dragOffset));
+      deck.carouselNav(Math.abs(dx) > SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) ? -Math.sign(dx) : 0);
     }
+    deck.dragOffset = 0;
   });
 }
 
-// ── Hover (desktop) + Gyro tilt (mobile) ──────────────────
-function updateHover() {
-  if (deck.state === DeckState.INTRO) return;
-
-  if (!isMobile) {
-    // Desktop: raycaster hover
-    raycaster.setFromCamera(mouse, camera);
-    const meshes = deck.cards.map((c) => c.mesh);
-    const hits = raycaster.intersectObjects(meshes, false);
-
-    let newHovered = null;
-    if (hits.length > 0) {
-      newHovered = hits[0].object.userData.card || null;
-    }
-
-    if (hoveredCard && hoveredCard !== newHovered) {
-      hoveredCard.targetHover = 0;
-    }
-
-    hoveredCard = newHovered;
-
-    // Lift hovered card, dim others
-    const anyHovered = hoveredCard && deck.state === DeckState.SPREAD;
-    deck.cards.forEach((card) => {
-      if (anyHovered && card === hoveredCard) {
-        card.targetHover = 1;
-        card.targetLift = 1;
-        card.targetDim = 0;
-      } else if (anyHovered) {
-        card.targetHover = 0;
-        card.targetLift = 0;
-        card.targetDim = 1;
-      } else {
-        card.targetHover = 0;
-        card.targetLift = 0;
-        card.targetDim = 0;
-      }
+if (isMobile && !reducedMotion) {
+  const clamp = (v) => Math.max(-1, Math.min(1, v));
+  const listen = () =>
+    window.addEventListener("deviceorientation", (e) => {
+      if (e.beta == null || e.gamma == null) return;
+      gyro.x = clamp(e.gamma / 30);
+      gyro.y = clamp((e.beta - 45) / 30);
     });
-
-    // Tilt hovered card toward cursor
-    if (hoveredCard && deck.state === DeckState.SPREAD && hits[0] && hits[0].uv) {
-      const uv = hits[0].uv;
-      hoveredCard.mesh.rotation.y = (uv.x - 0.5) * -0.35;
-      hoveredCard.mesh.rotation.x = (uv.y - 0.5) * 0.25;
-    }
-
-    wrapper.style.cursor = anyHovered ? "pointer" : "default";
-  }
+  // iOS asks for permission, and only after a gesture
+  const startGyro = () => {
+    if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+      DeviceOrientationEvent.requestPermission()
+        .then((p) => p === "granted" && listen())
+        .catch(() => {});
+    } else listen();
+  };
+  wrapper.addEventListener("click", startGyro, { once: true });
 }
 
-// ── Click / tap → Focus / Unfocus ─────────────────────────
+// ── Click / tap → open and close ──────────────────────────
 // Taps arrive here as clicks too. Acting on touchend would hide the panel
 // before the browser delivers the click to the link under the finger.
 wrapper.addEventListener("click", (e) => {
-  if (detailEl && detailEl.contains(e.target)) return;
-  if (deck.state === DeckState.FOCUS) {
-    closeDetail();
-    return;
-  }
-
-  let card = null;
-  if (deck.state === DeckState.SPREAD) card = hoveredCard;
-  else if (deck.state === DeckState.CAROUSEL) card = deck.cards[deck.carouselIndex];
-  if (!card) return;
-
-  deck.transitionTo(DeckState.FOCUS, deck.cards.indexOf(card));
-  showDetail(card.data);
+  if (detail.contains(e.target)) return;
+  if (deck.state === DeckState.FOCUS) closeDetail();
+  else if (deck.current) openDetail(deck.current);
 });
+byId("showcase-detail-close").addEventListener("click", closeDetail);
 
-if (detailClose) {
-  detailClose.addEventListener("click", (e) => {
-    e.stopPropagation();
-    closeDetail();
-  });
-}
+function openDetail(card) {
+  const { data, joker } = card;
+  byId("showcase-detail-title").textContent = data.title || "";
+  byId("showcase-detail-date").textContent = data.date || "";
+  byId("showcase-detail-desc").textContent = data.description || "";
+  const kind = byId("showcase-detail-kind");
+  kind.textContent = joker.kind;
+  kind.dataset.kind = joker.kind;
 
-// ── Detail overlay ────────────────────────────────────────
-function showDetail(data) {
-  if (!detailEl) return;
-  detailTitle.textContent = data.title || "";
-  detailDate.textContent = data.date || "";
-  detailDesc.textContent = data.description || "";
+  const links = [
+    ["GitHub", data.github, "blue"],
+    ["Demo", data.demo, "green"],
+    ["X", data.twitter, "grey"],
+    ["LinkedIn", data.linkedin, "grey"],
+    ["Details", data.url, "red"],
+  ];
+  byId("showcase-detail-links").replaceChildren(
+    ...links
+      .filter(([, href]) => href)
+      .map(([label, href, colour]) => {
+        const a = document.createElement("a");
+        a.textContent = label;
+        a.href = href;
+        a.dataset.colour = colour;
+        if (label !== "Details") Object.assign(a, { target: "_blank", rel: "noopener" });
+        return a;
+      })
+  );
 
-  detailLinks.innerHTML = "";
-  if (data.github) {
-    detailLinks.innerHTML += `<a href="${data.github}" target="_blank" rel="noopener" title="GitHub"><i class="fa-brands fa-github"></i></a>`;
-  }
-  if (data.demo) {
-    detailLinks.innerHTML += `<a href="${data.demo}" target="_blank" rel="noopener" title="Demo"><i class="fa-solid fa-play"></i></a>`;
-  }
-  if (data.twitter) {
-    detailLinks.innerHTML += `<a href="${data.twitter}" target="_blank" rel="noopener" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>`;
-  }
-  if (data.linkedin) {
-    detailLinks.innerHTML += `<a href="${data.linkedin}" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>`;
-  }
-  if (data.url) {
-    detailLinks.innerHTML += `<a href="${data.url}" title="Details"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>`;
-  }
-
-  detailEl.classList.add("visible");
+  detail.classList.add("visible");
+  deck.panel = freeSpace();
+  deck.transitionTo(DeckState.FOCUS, card.index);
+  wrapper.style.cursor = "default";
 }
 
 function closeDetail() {
+  detail.classList.remove("visible");
   deck.transitionTo(deck.homeState);
-  if (detailEl) detailEl.classList.remove("visible");
 }
 
-// ── Resize ────────────────────────────────────────────────
-window.addEventListener("resize", () => {
-  camera.aspect = wrapper.clientWidth / wrapper.clientHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
-});
+// ── Name under the current card ───────────────────────────
+const corner = new THREE.Vector3();
 
-// ── Parallax ──────────────────────────────────────────────
-const baseCamPos = camera.position.clone();
-const parallaxStrength = 0.15;
+function updateName() {
+  const card = deck.current;
+  nameTag.classList.toggle("visible", Boolean(card));
+  if (!card) return;
+  if (nameTag.textContent !== card.data.title) nameTag.textContent = card.data.title;
+  corner.set(card.group.position.x, card.group.position.y - (CARD_H / 2) * card.pos.s, card.group.position.z).project(camera);
+  const half = nameTag.offsetWidth / 2 + 8;
+  const x = ((corner.x + 1) / 2) * wrapper.clientWidth;
+  const y = ((1 - corner.y) / 2) * wrapper.clientHeight + (isMobile ? 14 : -10);
+  const left = Math.max(half, Math.min(wrapper.clientWidth - half, x));
+  const top = Math.min(wrapper.clientHeight - nameTag.offsetHeight - 6, y);
+  nameTag.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px) translateX(-50%)`;
+}
 
 // ── Render loop ───────────────────────────────────────────
 let prev = 0;
 
 function animate(t) {
-  const time = t * 0.001;
-  const dt = prev ? time - prev : 0.016;
+  const time = t / 1000;
+  const dt = prev ? Math.min(time - prev, 0.1) : 0.016;
   prev = time;
 
   updateHover();
-
-  if (isMobile && gyro.active) {
-    // Smooth gyro
-    gyro.x += (gyroTarget.x - gyro.x) * Math.min(1, dt * 5);
-    gyro.y += (gyroTarget.y - gyro.y) * Math.min(1, dt * 5);
-    // Gyro parallax
-    camera.position.x = baseCamPos.x + gyro.x * parallaxStrength;
-    camera.position.y = baseCamPos.y - gyro.y * parallaxStrength * 0.5;
-    // Gyro tilt all cards
-    deck.cards.forEach((card) => {
-      if (card.lift < 0.1 && (deck.state === DeckState.SPREAD || deck.state === DeckState.CAROUSEL)) {
-        card.mesh.rotation.y = gyro.x * 0.25;
-        card.mesh.rotation.x = gyro.y * 0.15;
-      }
-    });
-  } else if (!reducedMotion) {
-    // Desktop mouse parallax
-    camera.position.x = baseCamPos.x + mouse.x * parallaxStrength;
-    camera.position.y = baseCamPos.y + mouse.y * parallaxStrength * 0.5;
-  }
-
+  deck.tilt.x += (gyro.x - deck.tilt.x) * Math.min(1, dt * 5);
+  deck.tilt.y += (gyro.y - deck.tilt.y) * Math.min(1, dt * 5);
+  background.material.uniforms.uTime.value = reducedMotion ? 12 : time + 12;
   deck.update(time, dt);
+  updateName();
   renderer.render(scene, camera);
   requestAnimationFrame(animate);
 }

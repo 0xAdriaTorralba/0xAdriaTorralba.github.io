@@ -32,92 +32,192 @@
         left: 50%;
         transform: translate(-50%, -50%);
         color: var(--global-text-color);
-        font-family: inherit;
-        font-size: 1rem;
-        opacity: 1;
-        transition: opacity 0.4s ease;
       }
       .showcase-loading.hidden {
-        opacity: 0;
+        display: none;
+      }
+
+      .showcase-name,
+      .showcase-detail {
+        font-family: 'Jersey 10', var(--bs-font-sans-serif, sans-serif);
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        color: #fff;
+      }
+      .showcase-name {
+        position: absolute;
+        top: 0;
+        left: 0;
+        max-width: calc(100% - 1rem);
+        padding: 0.1rem 0.8rem 0.2rem;
+        overflow: hidden;
+        font-size: 1.5rem;
+        line-height: 1.2;
+        text-overflow: ellipsis;
+        white-space: nowrap;
         pointer-events: none;
+        visibility: hidden;
+        background: #374244;
+        border: 3px solid #dfe5e6;
+        border-radius: 10px;
+        box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+      }
+      .showcase-name.visible {
+        visibility: visible;
       }
 
       .showcase-detail {
         position: absolute;
-        right: 2rem;
         top: 50%;
-        transform: translateY(-50%) translateX(20px);
-        max-width: 320px;
-        padding: 1.5rem;
-        background: var(--global-card-bg-color);
-        border: 1px solid var(--global-divider-color);
-        border-radius: 8px;
-        color: var(--global-text-color);
-        opacity: 0;
-        pointer-events: none;
-        transition:
-          opacity 0.35s ease,
-          transform 0.35s ease;
+        right: 6%;
         z-index: 10;
+        width: min(400px, 42%);
+        max-height: calc(100% - 2rem);
+        padding: 0.75rem;
+        overflow: auto;
+        text-align: center;
+        visibility: hidden;
+        background: #374244;
+        border: 4px solid #dfe5e6;
+        border-radius: 14px;
+        box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35);
+        transform: translateY(-50%) scale(0.9);
+        transition: transform 0.18s cubic-bezier(0.3, 1.8, 0.5, 1);
       }
       .showcase-detail.visible {
-        opacity: 1;
-        pointer-events: auto;
-        transform: translateY(-50%) translateX(0);
+        visibility: visible;
+        transform: translateY(-50%);
       }
       .showcase-detail__title {
-        margin: 0 0 0.25rem;
-        font-size: 1.25rem;
-        color: var(--global-theme-color);
+        margin: 0 2.25rem 0.5rem;
+        font-family: inherit;
+        font-size: 2rem;
+        font-weight: 400;
+        line-height: 1;
+        color: #fff;
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
       }
-      .showcase-detail__date {
-        margin: 0 0 0.75rem;
-        font-size: 0.8rem;
-        color: var(--global-text-color-light);
+      .showcase-detail__box {
+        padding: 0.6rem 0.75rem;
+        color: #374244;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
       }
       .showcase-detail__desc {
-        margin: 0 0 1rem;
-        font-size: 0.9rem;
-        line-height: 1.4;
+        margin: 0;
+        font-size: 1.35rem;
+        line-height: 1.1;
+        color: inherit;
+      }
+      .showcase-detail__date {
+        margin: 0.4rem 0 0;
+        font-size: 1.15rem;
+        line-height: 1.1;
+        color: #a85a00;
+      }
+      .showcase-detail__kind,
+      .showcase-detail__links a,
+      .showcase-detail__close {
+        display: inline-block;
+        color: #fff;
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+        border: 0;
+        border-radius: 8px;
+        box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+      }
+      .showcase-detail__kind {
+        margin: 0.6rem 0 0.7rem;
+        padding: 0.05rem 1.5rem 0.15rem;
+        font-size: 1.3rem;
+        line-height: 1.2;
+        background: #0072c2;
+      }
+      .showcase-detail__kind[data-kind='Extension'] {
+        background: #2a7d58;
+      }
+      .showcase-detail__kind[data-kind='Hackathon'] {
+        background: #7d4fb8;
+      }
+      .showcase-detail__kind[data-kind='Academic'] {
+        background: #a85a00;
+      }
+      .showcase-detail__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+        padding-bottom: 0.25rem;
       }
       .showcase-detail__links a {
-        margin-right: 0.75rem;
-        color: var(--global-theme-color);
-        font-size: 1.1rem;
+        flex: 1 0 auto;
+        padding: 0.3rem 0.9rem 0.4rem;
+        font-size: 1.5rem;
+        line-height: 1.2;
+        text-decoration: none;
+        background: #5a6a6d;
+      }
+      .showcase-detail__links a[data-colour='blue'] {
+        background: #0072c2;
+      }
+      .showcase-detail__links a[data-colour='green'] {
+        background: #2a7d58;
+      }
+      .showcase-detail__links a[data-colour='red'],
+      .showcase-detail__close {
+        background: #d0382f;
+      }
+      .showcase-detail__links a:hover,
+      .showcase-detail__close:hover {
+        color: #fff;
+        filter: brightness(1.12);
+      }
+      .showcase-detail__links a:active,
+      .showcase-detail__close:active {
+        box-shadow: none;
+        transform: translateY(3px);
       }
       .showcase-detail__close {
         position: absolute;
         top: 0.5rem;
-        right: 0.75rem;
-        background: none;
-        border: none;
-        color: var(--global-text-color-light);
-        font-size: 1.2rem;
-        cursor: pointer;
+        right: 0.5rem;
+        width: 2rem;
+        height: 2rem;
+        padding: 0;
+        font-size: 1.6rem;
         line-height: 1;
+        cursor: pointer;
       }
 
       @media (max-width: 768px) {
         .showcase-detail {
-          right: 1rem;
-          left: 1rem;
-          max-width: none;
           top: auto;
-          bottom: 1rem;
-          transform: translateY(20px);
+          right: 0.75rem;
+          bottom: 0.75rem;
+          left: 0.75rem;
+          width: auto;
+          max-height: 72%;
+          transform: translateY(16px);
         }
         .showcase-detail.visible {
-          transform: translateY(0);
+          transform: none;
+        }
+        .showcase-detail__title {
+          font-size: 1.75rem;
+        }
+        .showcase-detail__desc {
+          font-size: 1.15rem;
+          line-height: 1.05;
         }
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .showcase-detail,
-        .showcase-loading {
+        .showcase-detail {
           transition: none;
         }
       }
     </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap">
     <script
       src="{{ site.third_party_libraries.three.url.js }}"
       integrity="{{ site.third_party_libraries.three.integrity.js }}"
@@ -131,11 +231,16 @@
     <div class="showcase-wrapper" id="showcase-wrapper">
       <div class="showcase-loading" id="showcase-loading">Loading…</div>
 
+      <div class="showcase-name" id="showcase-name"></div>
+
       <div id="showcase-detail" class="showcase-detail">
-        <button class="showcase-detail__close" id="showcase-detail-close">&times;</button>
+        <button type="button" class="showcase-detail__close" id="showcase-detail-close" aria-label="Close">&times;</button>
         <h2 class="showcase-detail__title" id="showcase-detail-title"></h2>
-        <p class="showcase-detail__date" id="showcase-detail-date"></p>
-        <p class="showcase-detail__desc" id="showcase-detail-desc"></p>
+        <div class="showcase-detail__box">
+          <p class="showcase-detail__desc" id="showcase-detail-desc"></p>
+          <p class="showcase-detail__date" id="showcase-detail-date"></p>
+        </div>
+        <span class="showcase-detail__kind" id="showcase-detail-kind"></span>
         <div class="showcase-detail__links" id="showcase-detail-links"></div>
       </div>
     </div>
@@ -149,7 +254,6 @@
             "description": {{ p.description | jsonify }},
             "date": {{ p.project_date | jsonify }},
             "url": "{{ p.url | relative_url }}",
-            "image": {% if p.img %}"{{ p.img | relative_url }}"{% else %}null{% endif %},
             "github": {{ p.github | jsonify }},
             "twitter": {{ p.twitter_url | jsonify }},
             "linkedin": {{ p.linkedin_url | jsonify }},

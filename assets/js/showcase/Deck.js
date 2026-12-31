@@ -1,215 +1,154 @@
-import { Card } from "./Card.js";
+import { Card, CARD_H } from "./Card.js";
 
 export const DeckState = { INTRO: 0, SPREAD: 1, FOCUS: 2, CAROUSEL: 3 };
 
+const CAMERA_Z = 5;
+
 export class Deck {
   constructor(projects, scene, { mobile = false, reducedMotion = false } = {}) {
-    this.cards = [];
-    this.scene = scene;
     this.state = DeckState.INTRO;
-    this.focusedIndex = -1;
-    this.carouselIndex = 0;
-    this._carouselOffset = 0;
     this.homeState = mobile ? DeckState.CAROUSEL : DeckState.SPREAD;
     this.reducedMotion = reducedMotion;
+    this.focusedIndex = -1;
+    this.carouselIndex = 0;
+    this.dragOffset = 0;
+    this.hovered = null;
+    this.pointer = { x: 0, y: 0 }; // over the hovered card, -0.5 to 0.5
+    this.tilt = { x: 0, y: 0 }; // phone orientation
+    this.view = { w: 7, h: 4 }; // visible world size at z = 0
+    this.panel = null; // part of the view the detail panel leaves free
 
-    projects.forEach((proj, i) => {
-      const card = new Card(proj, i);
-      this.cards.push(card);
-      scene.add(card.mesh);
+    this.cards = projects.map((project, i) => {
+      const card = new Card(project, i);
+      scene.add(card.group);
+      return card;
     });
-
-    this._layoutIntro();
-    this._spreadTimer = setTimeout(() => this.transitionTo(this.homeState), 800);
   }
 
-  _layoutIntro() {
-    // Stacked deck pile with slight offsets
+  // Face-down pile in the middle, then the deal
+  start() {
     this.cards.forEach((card, i) => {
-      card.mesh.position.set(i * 0.003, i * 0.003, i * 0.04);
-      card.mesh.rotation.set(0, 0, (Math.random() - 0.5) * 0.02);
+      card.moveTo({ x: i * 0.012, y: i * 0.012, z: i * 0.01, ry: Math.PI, s: this._carouselScale() * 0.8 });
+      Object.assign(card.pos, card.target);
     });
+    setTimeout(() => this.transitionTo(this.homeState), this.reducedMotion ? 0 : 700);
   }
 
-  _layoutSpread() {
+  setView(w, h) {
+    this.view = { w, h };
+    if (this.state !== DeckState.INTRO) this._layout(0);
+  }
+
+  transitionTo(state, focusIndex = -1) {
+    const deal = this.state === DeckState.INTRO;
+    this.state = state;
+    this.focusedIndex = focusIndex;
+    this.hovered = null;
+    this._layout(deal && !this.reducedMotion ? 0.07 : 0);
+    if (focusIndex >= 0) this.cards[focusIndex].shake = 0.4;
+  }
+
+  _layout(step) {
+    if (this.state === DeckState.SPREAD) this._layoutRows(step);
+    else if (this.state === DeckState.CAROUSEL) this._layoutCarousel(step);
+    else if (this.state === DeckState.FOCUS) this._layoutFocus();
+  }
+
+  // Rows of whole cards, with the number of columns that gives the largest ones
+  _layoutRows(step = 0) {
     const n = this.cards.length;
-    const arcSpan = Math.min(n * 0.55, 3.2); // total arc width
-    const arcHeight = 0.15; // parabolic rise at center
+    const { w, h } = this.view;
+    let best = { s: 0, cols: n };
+    for (let cols = 1; cols <= n; cols++) {
+      const rows = Math.ceil(n / cols);
+      const s = Math.min((w * 0.94) / (cols * 1.14), (h * 0.93) / (rows * CARD_H * 1.13));
+      if (s > best.s) best = { s, cols };
+    }
+    const { s, cols } = best;
+    const rows = Math.ceil(n / cols);
 
     this.cards.forEach((card, i) => {
-      const t = n === 1 ? 0.5 : i / (n - 1); // 0..1
-      const x = (t - 0.5) * arcSpan;
-      const y = -arcHeight * Math.pow((t - 0.5) * 2, 2) + arcHeight;
-      const z = i * 0.15; // enough Z gap to prevent clipping on tilt
-      const rot = (t - 0.5) * -0.12; // slight fan rotation
-
-      this._animateTo(card, { x, y, z, rotZ: rot }, i * 50);
+      const row = Math.floor(i / cols);
+      const inRow = row === rows - 1 ? n - row * cols : cols;
+      const x = ((i % cols) - (inRow - 1) / 2) * 1.14 * s;
+      const y = ((rows - 1) / 2 - row) * 1.13 * CARD_H * s;
+      card.moveTo({ x, y, z: i * 0.004, s }, i * step);
+      card.targetDim = 0;
     });
   }
 
-  _layoutFocus(index) {
+  _carouselScale() {
+    return Math.min((this.view.h * 0.62) / CARD_H, this.view.w * 0.62);
+  }
+
+  _layoutCarousel(step = 0) {
+    const s = this._carouselScale();
     this.cards.forEach((card, i) => {
-      if (i === index) {
-        this._animateTo(card, { x: -0.4, y: 0, z: 2.0, rotZ: 0, rotY: 0 }, 0);
-      } else {
-        const offset = i < index ? -1 : 1;
-        const dist = Math.abs(i - index);
-        this._animateTo(
-          card,
-          {
-            x: offset * (1.5 + dist * 0.3),
-            y: -0.2,
-            z: -1.0,
-            rotZ: offset * 0.1,
-            opacity: 0.3,
-          },
-          dist * 30
-        );
-      }
+      const d = i - this.carouselIndex;
+      card.moveTo({ x: d * s * 1.1, y: d ? -0.06 : 0.04, z: d ? 0 : 0.2, rz: Math.max(-3, Math.min(3, d)) * -0.05, s: d ? s * 0.9 : s }, i * step);
+      card.targetDim = d ? 0.45 : 0;
     });
   }
 
-  _layoutCarousel(animate = true) {
-    const spacing = 1.3;
+  _layoutFocus() {
+    const { w, h } = this.view;
+    const z = 0.9;
+    const near = (CAMERA_Z - z) / CAMERA_Z; // closer to the camera looks larger
+    const free = this.panel || { w: 1, h: 1 };
+    const s = Math.min((h * free.h * 0.86) / CARD_H, w * free.w * 0.8) * near;
     this.cards.forEach((card, i) => {
-      const target = {
-        x: (i - this.carouselIndex) * spacing,
-        y: 0,
-        z: i === this.carouselIndex ? 0.3 : 0,
-        rotZ: 0,
-        rotY: (i - this.carouselIndex) * -0.08,
-      };
-      if (animate) {
-        this._animateTo(card, target, 0);
+      if (i === this.focusedIndex) {
+        card.moveTo({ x: (-w / 2 + (w * free.w) / 2) * near, y: (h / 2 - (h * free.h) / 2) * near, z, s });
+        card.targetDim = 0;
       } else {
-        card.mesh.position.set(target.x, target.y, target.z);
-        card.mesh.rotation.set(0, target.rotY, 0);
+        Object.assign(card.target, { z: i * 0.004 });
+        card.targetDim = 0.8;
       }
-      // Highlight current card
-      card.targetHover = i === this.carouselIndex ? 0.6 : 0;
-      card.targetDim = i === this.carouselIndex ? 0 : 0.5;
     });
   }
 
   carouselNav(dir) {
-    this.carouselIndex = Math.max(0, Math.min(this.cards.length - 1, this.carouselIndex + dir));
+    const next = Math.max(0, Math.min(this.cards.length - 1, this.carouselIndex + dir));
+    if (next !== this.carouselIndex) this.cards[next].shake = 0.4;
+    this.carouselIndex = next;
     this._layoutCarousel();
   }
 
-  setCarouselDragOffset(offset) {
-    this._carouselOffset = offset;
+  setHovered(card) {
+    if (card === this.hovered) return;
+    this.hovered = card;
+    if (card) card.shake = 0.4;
   }
 
-  _animateTo(card, target, delay) {
-    const mesh = card.mesh;
-    const start = {
-      x: mesh.position.x,
-      y: mesh.position.y,
-      z: mesh.position.z,
-      rotZ: mesh.rotation.z,
-      rotY: mesh.rotation.y,
-    };
-    const duration = this.reducedMotion ? 0 : 700;
-    const startTime = performance.now() + (this.reducedMotion ? 0 : delay);
-
-    card._anim = { start, target, startTime, duration };
-  }
-
-  transitionTo(state, focusIndex = -1) {
-    this.state = state;
-    this.focusedIndex = focusIndex;
-    // Reset wobble base positions
-    this.cards.forEach((c) => {
-      c._spreadRotZ = null;
-      c._spreadY = null;
-      c._spreadX = null;
-      c._spreadZ = null;
-    });
-
-    if (state === DeckState.SPREAD) {
-      this._layoutSpread();
-    } else if (state === DeckState.CAROUSEL) {
-      this._layoutCarousel();
-    } else if (state === DeckState.FOCUS) {
-      this._layoutFocus(focusIndex);
-    }
-  }
-
-  setThemeColor(hex) {
-    this.cards.forEach((c) => c.setThemeColor(hex));
+  // The card whose name is on show
+  get current() {
+    if (this.state === DeckState.SPREAD) return this.hovered;
+    return this.state === DeckState.CAROUSEL ? this.cards[this.carouselIndex] : null;
   }
 
   update(time, dt) {
-    const now = performance.now();
-    if (this.reducedMotion) time = 0; // freezes the idle float and the light streak
+    const still = this.reducedMotion;
+    if (still) time = 0; // freezes the idle float and the shine
 
     this.cards.forEach((card) => {
-      card.update(time, dt);
+      const seed = card.index * 1.7;
+      const resting = this.state !== DeckState.INTRO && !still;
+      const offset = {
+        y: resting ? Math.sin(time * 1.1 + seed) * 0.012 : 0,
+        rx: (resting ? Math.sin(time * 0.9 + seed) * 0.05 : 0) + this.tilt.y * 0.25,
+        ry: (resting ? Math.cos(time * 0.8 + seed * 1.3) * 0.07 : 0) + this.tilt.x * 0.35,
+        rz: resting ? Math.sin(time * 0.7 + seed * 2.1) * 0.012 : 0,
+      };
 
-      // Process position/rotation animation
-      if (card._anim) {
-        const { start, target, startTime, duration } = card._anim;
-        let progress = (now - startTime) / duration;
-
-        if (progress < 0) {
-          // Delay not elapsed
-          progress = 0;
-        } else if (progress >= 1) {
-          progress = 1;
-          card._anim = null;
-        }
-
-        // Smoothstep easing
-        const t = progress * progress * (3 - 2 * progress);
-
-        card.mesh.position.x = start.x + (target.x - start.x) * t;
-        card.mesh.position.y = start.y + ((target.y ?? start.y) - start.y) * t;
-        card.mesh.position.z = start.z + ((target.z ?? start.z) - start.z) * t;
-        card.mesh.rotation.z = start.rotZ + ((target.rotZ ?? start.rotZ) - start.rotZ) * t;
-        card.mesh.rotation.y = (start.rotY || 0) + ((target.rotY ?? start.rotY ?? 0) - (start.rotY || 0)) * t;
+      if (this.state === DeckState.SPREAD) {
+        const over = card === this.hovered;
+        card.target.z = over ? 0.45 : card.index * 0.004;
+        card.target.rx = over && !still ? -this.pointer.y * 0.5 : 0;
+        card.target.ry = over && !still ? this.pointer.x * 0.6 : 0;
       }
 
-      // Carousel: apply live drag offset
-      if (this.state === DeckState.CAROUSEL && !card._anim) {
-        const spacing = 1.3;
-        const baseX = (card.index - this.carouselIndex) * spacing;
-        card.mesh.position.x = baseX + this._carouselOffset * spacing;
-        // Wobble for carousel
-        const seed = card.index * 1.7;
-        card.mesh.position.y = Math.sin(time * 0.6 + seed * 1.3) * 0.01;
-        card.mesh.rotation.x = Math.sin(time * 0.5 + seed) * 0.01;
-      }
-
-      // Idle wobble — continuous Balatro-style float, always active in SPREAD
-      if (this.state === DeckState.SPREAD && !card._anim) {
-        const seed = card.index * 1.7;
-        if (card._spreadRotZ == null) {
-          card._spreadRotZ = card.mesh.rotation.z;
-          card._spreadY = card.mesh.position.y;
-          card._spreadX = card.mesh.position.x;
-          card._spreadZ = card.mesh.position.z;
-        }
-        // Visible float up/down
-        card.mesh.position.y = card._spreadY + Math.sin(time * 0.6 + seed * 1.3) * 0.012;
-        // Gentle horizontal drift
-        card.mesh.position.x = card._spreadX + Math.sin(time * 0.4 + seed * 2.1) * 0.005;
-        // Z lift when hovered — pop well in front of all cards
-        card.mesh.position.z = card._spreadZ + card.lift * 1.2;
-        // Tilt sway — only when not hovered (hover sets its own rotation)
-        if (card.lift < 0.1) {
-          card.mesh.rotation.x = Math.sin(time * 0.5 + seed) * 0.015;
-          card.mesh.rotation.z = card._spreadRotZ + Math.sin(time * 0.35 + seed * 2.3) * 0.008;
-        }
-      }
-    });
-  }
-
-  dispose() {
-    clearTimeout(this._spreadTimer);
-    this.cards.forEach((card) => {
-      this.scene.remove(card.mesh);
-      card.mesh.geometry.dispose();
-      card.mesh.material.forEach((m) => m.dispose());
+      card.update(time, dt, offset, still);
+      if (this.state === DeckState.CAROUSEL) card.group.position.x += this.dragOffset;
     });
   }
 }
