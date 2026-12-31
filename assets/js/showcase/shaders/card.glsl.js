@@ -10,6 +10,8 @@ void main() {
 // Colours are written as they are in the pixel art, with no colour conversion.
 export const cardFragment = /* glsl */ `
 uniform sampler2D uTexture;
+uniform sampler2D uJoker;
+uniform bool uHasJoker;
 uniform vec2 uGrid;
 uniform float uTime;
 uniform float uDim;
@@ -20,11 +22,11 @@ uniform vec2 uTilt;
 varying vec2 vUv;
 
 // Keeps the pixels square and sharp at any size, without jagged edges
-vec4 pixelArt(vec2 uv) {
+vec4 pixelArt(sampler2D tex, vec2 uv) {
   vec2 p = uv * uGrid;
   vec2 seam = floor(p + 0.5);
   p = seam + clamp((p - seam) / max(fwidth(p), vec2(1e-5)), -0.5, 0.5);
-  return texture2D(uTexture, p / uGrid);
+  return texture2D(tex, p / uGrid);
 }
 
 vec3 rainbow(float h) {
@@ -32,7 +34,7 @@ vec3 rainbow(float h) {
 }
 
 void main() {
-  vec4 art = pixelArt(vUv);
+  vec4 art = pixelArt(uTexture, vUv);
   if (art.a < 0.5) discard;
   if (uShadow > 0.0) {
     gl_FragColor = vec4(0.0, 0.0, 0.0, uShadow);
@@ -60,6 +62,21 @@ void main() {
     float flow = cell.x * 0.8 - cell.y * 0.6 + 0.18 * sin(cell.y * 9.0 + drift * 6.0) + drift;
     color = mix(color, rainbow(flow) * (0.35 + lum * 0.85), 0.36);
     color += 0.08;
+  }
+
+  if (uHasJoker) {
+    // The joker floats over the stage: it slides with the tilt and drops a shadow
+    vec2 slide = vec2(-uTilt.x, uTilt.y) * 0.13;
+    slide.y += floor(sin(uTime * 1.7) * 1.5 + 0.5) / uGrid.y;
+    vec2 uv = (vUv - 0.5) * 0.985 + 0.5 + slide;
+    float shade = pixelArt(uJoker, uv - slide * 0.6 + vec2(-0.035, 0.03)).a;
+    color = mix(color, color * 0.45, shade * 0.8);
+    vec4 joker = pixelArt(uJoker, uv);
+    vec3 ink = joker.rgb;
+    float gleam = smoothstep(0.1, 0.0, abs(fract(cell.x * 0.5 + cell.y * 0.35 + uTilt.x * 0.9 + uTime * 0.09) - 0.5));
+    ink += gleam * 0.16;
+    if (uEdition == 3) ink = mix(ink, ink * 0.6 + rainbow(cell.y * 0.8 + drift) * 0.45, 0.22);
+    color = mix(color, ink, joker.a);
   }
 
   color = mix(color, color * 0.38, uDim);

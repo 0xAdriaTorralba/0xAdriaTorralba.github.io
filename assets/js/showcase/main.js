@@ -1,6 +1,7 @@
 import { Deck, DeckState } from "./Deck.js";
 import { CARD_H } from "./Card.js";
 import { backgroundVertex, backgroundFragment } from "./shaders/background.glsl.js";
+import { glowVertex, glowFragment } from "./shaders/glow.glsl.js";
 
 // ── DOM refs ──────────────────────────────────────────────
 const byId = (id) => document.getElementById(id);
@@ -91,6 +92,31 @@ resize();
 deck.start();
 loading.classList.add("hidden");
 
+// ── Rays and sparks behind the open card ──────────────────
+const glow = new THREE.Mesh(
+  new THREE.PlaneGeometry(1, 1),
+  new THREE.ShaderMaterial({
+    vertexShader: glowVertex,
+    fragmentShader: glowFragment,
+    uniforms: { uTime: { value: 0 }, uPower: { value: 0 }, uColor: { value: new THREE.Color() } },
+    transparent: true,
+    depthWrite: false,
+  })
+);
+scene.add(glow);
+
+function updateGlow(time, dt) {
+  const u = glow.material.uniforms;
+  const card = deck.focused;
+  u.uPower.value += ((card ? 1 : 0) - u.uPower.value) * (reducedMotion ? 1 : Math.min(1, dt * 7));
+  u.uTime.value = reducedMotion ? 0 : time;
+  glow.visible = u.uPower.value > 0.01;
+  if (!card) return;
+  u.uColor.value = raw(card.joker.glow);
+  glow.position.set(card.pos.x, card.pos.y, card.pos.z - 0.45);
+  glow.scale.setScalar(card.pos.s * 3.1);
+}
+
 // ── Pointer ───────────────────────────────────────────────
 const mouse = new THREE.Vector2(9, 9); // outside the view until the pointer moves
 const raycaster = new THREE.Raycaster();
@@ -103,7 +129,9 @@ wrapper.addEventListener("pointermove", (e) => {
 wrapper.addEventListener("pointerleave", () => mouse.set(9, 9));
 
 function updateHover() {
-  if (isMobile || deck.state !== DeckState.SPREAD) return;
+  if (isMobile) return;
+  if (deck.state === DeckState.FOCUS && Math.abs(mouse.x) <= 1) deck.pointer = { x: mouse.x / 2, y: mouse.y / 2 };
+  if (deck.state !== DeckState.SPREAD) return;
   raycaster.setFromCamera(mouse, camera);
   const hit = raycaster.intersectObjects(
     deck.cards.map((c) => c.front),
@@ -240,6 +268,7 @@ function animate(t) {
   deck.tilt.y += (gyro.y - deck.tilt.y) * Math.min(1, dt * 5);
   background.material.uniforms.uTime.value = reducedMotion ? 12 : time + 12;
   deck.update(time, dt);
+  updateGlow(time, dt);
   updateName();
   renderer.render(scene, camera);
   requestAnimationFrame(animate);

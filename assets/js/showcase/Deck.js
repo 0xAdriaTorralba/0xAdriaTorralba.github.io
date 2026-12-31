@@ -45,7 +45,10 @@ export class Deck {
     this.focusedIndex = focusIndex;
     this.hovered = null;
     this._layout(deal && !this.reducedMotion ? 0.07 : 0);
-    if (focusIndex >= 0) this.cards[focusIndex].shake = 0.4;
+    if (focusIndex >= 0) {
+      this.pointer = { x: 0, y: 0 };
+      if (!this.reducedMotion) this.cards[focusIndex].pos.ry -= Math.PI * 2; // one full spin on the way in
+    }
   }
 
   _layout(step) {
@@ -120,6 +123,10 @@ export class Deck {
     if (card) card.shake = 0.4;
   }
 
+  get focused() {
+    return this.state === DeckState.FOCUS ? this.cards[this.focusedIndex] : null;
+  }
+
   // The card whose name is on show
   get current() {
     if (this.state === DeckState.SPREAD) return this.hovered;
@@ -145,6 +152,12 @@ export class Deck {
         card.target.z = over ? 0.45 : card.index * 0.004;
         card.target.rx = over && !still ? -this.pointer.y * 0.5 : 0;
         card.target.ry = over && !still ? this.pointer.x * 0.6 : 0;
+      }
+
+      if (card === this.focused && !still) {
+        // The open card sways more and looks at the pointer
+        offset.ry += Math.sin(time * 0.9) * 0.14 + this.pointer.x * 0.5;
+        offset.rx += Math.cos(time * 0.7) * 0.08 - this.pointer.y * 0.35;
       }
 
       card.update(time, dt, offset, still);

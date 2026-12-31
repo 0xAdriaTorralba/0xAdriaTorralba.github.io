@@ -1,5 +1,5 @@
 import { cardVertex, cardFragment } from "./shaders/card.glsl.js";
-import { PX_W, PX_H, drawBack, drawFront, jokerFor } from "./art.js";
+import { PX_W, PX_H, drawBack, drawJoker, jokerFor } from "./art.js";
 
 export const CARD_H = PX_H / PX_W; // the card is 1 unit wide
 
@@ -19,6 +19,8 @@ function material(texture, extra = {}) {
     fragmentShader: cardFragment,
     uniforms: {
       uTexture: { value: texture },
+      uJoker: { value: extra.joker || null },
+      uHasJoker: { value: Boolean(extra.joker) },
       uGrid: { value: grid },
       uTime: { value: 0 },
       uDim: { value: 0 },
@@ -43,11 +45,13 @@ export class Card {
     this.shake = 0; // seconds left of the wobble
     this.wait = 0; // seconds before it follows its target
 
-    const front = toTexture(drawFront(this.joker));
+    const art = drawJoker(this.joker);
+    const front = toTexture(art.stage);
+    this.eyes = { open: toTexture(art.open), shut: toTexture(art.shut) };
     backTexture = backTexture || toTexture(drawBack());
 
     this.group = new THREE.Group();
-    this.front = new THREE.Mesh(plane, material(front, { edition: this.joker.edition }));
+    this.front = new THREE.Mesh(plane, material(front, { edition: this.joker.edition, joker: this.eyes.open }));
     this.front.userData.card = this;
     const back = new THREE.Mesh(plane, material(backTexture));
     back.rotation.y = Math.PI;
@@ -90,6 +94,7 @@ export class Card {
     this.shadow.visible = Math.cos(ry) > 0.3;
 
     u.uTime.value = time;
+    u.uJoker.value = !still && (time + this.index * 1.37) % 4.1 < 0.13 ? this.eyes.shut : this.eyes.open;
     u.uDim.value = this.dim;
     u.uTilt.value.set(this.group.rotation.y, this.group.rotation.x);
   }
