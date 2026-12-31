@@ -16,6 +16,38 @@
 #   repo, pr, title, url, state, date, category, ownership
 
 contributions:
+  - repo: "0xAdriaTorralba/YAFE"
+    pr: 25
+    title: "New icon for the website, the iOS app and the Mac app"
+    url: "https://github.com/0xAdriaTorralba/YAFE/pull/25"
+    state: merged
+    date: 2026-12-30
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/openzeppelin-contracts"
+    pr: 2
+    title: "Add ERC-7535 Native Asset Vault as an ERC-4626 extension"
+    url: "https://github.com/0xAdriaTorralba/openzeppelin-contracts/pull/2"
+    state: closed
+    date: 2026-12-30
+    category: tooling
+    ownership: external
+  - repo: "GianfrancoBazzani/cripto-nuvis-collection"
+    pr: 9
+    title: "feat(nft): personalize wedding-attendee NFT metadata"
+    url: "https://github.com/GianfrancoBazzani/cripto-nuvis-collection/pull/9"
+    state: closed
+    date: 2026-12-30
+    category: tooling
+    ownership: external
+  - repo: "0xAdriaTorralba/openzeppelin-contracts"
+    pr: 1
+    title: "Add ERC-7535 Native Asset Tokenized Vault"
+    url: "https://github.com/0xAdriaTorralba/openzeppelin-contracts/pull/1"
+    state: closed
+    date: 2026-12-30
+    category: tooling
+    ownership: external
   - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
     pr: 65
     title: "ci: a link check that can fail, and no runs for replaced pushes"
@@ -1376,6 +1408,14 @@ contributions:
     date: 2021-03-02
     category: academic
     ownership: external
+  - repo: "Consensys-Incorporated/gnark"
+    pr: 2007
+    title: "fix(std/gkrapi): reject instances added after finalize"
+    url: "https://github.com/Consensys-Incorporated/gnark/pull/2007"
+    state: open
+    date: 2026-12-31
+    category: tooling
+    ownership: external
   - repo: "InsaneArts/atlas"
     pr: 119
     title: "fix(logout): say when macOS still lists the helper as logged in"
@@ -1390,38 +1430,6 @@ contributions:
     url: "https://github.com/linearmouse/linearmouse/pull/1591"
     state: open
     date: 2026-12-27
-    category: tooling
-    ownership: external
-  - repo: "0xAdriaTorralba/YAFE"
-    pr: 25
-    title: "New icon for the website, the iOS app and the Mac app"
-    url: "https://github.com/0xAdriaTorralba/YAFE/pull/25"
-    state: open
-    date: 2026-12-17
-    category: tooling
-    ownership: external
-  - repo: "0xAdriaTorralba/openzeppelin-contracts"
-    pr: 2
-    title: "Add ERC-7535 Native Asset Vault as an ERC-4626 extension"
-    url: "https://github.com/0xAdriaTorralba/openzeppelin-contracts/pull/2"
-    state: open
-    date: 2026-06-17
-    category: tooling
-    ownership: external
-  - repo: "GianfrancoBazzani/cripto-nuvis-collection"
-    pr: 9
-    title: "feat(nft): personalize wedding-attendee NFT metadata"
-    url: "https://github.com/GianfrancoBazzani/cripto-nuvis-collection/pull/9"
-    state: open
-    date: 2026-06-16
-    category: tooling
-    ownership: external
-  - repo: "0xAdriaTorralba/openzeppelin-contracts"
-    pr: 1
-    title: "Add ERC-7535 Native Asset Tokenized Vault"
-    url: "https://github.com/0xAdriaTorralba/openzeppelin-contracts/pull/1"
-    state: open
-    date: 2026-05-27
     category: tooling
     ownership: external
   - repo: "0xAdriaTorralba/0xAdriaTorralba.github.io"
