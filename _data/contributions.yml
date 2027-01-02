@@ -1408,6 +1408,14 @@ contributions:
     date: 2021-03-02
     category: academic
     ownership: external
+  - repo: "RavuAlHemio/poxymeter"
+    pr: 5
+    title: "Add list-files and make read-file more robust"
+    url: "https://github.com/RavuAlHemio/poxymeter/pull/5"
+    state: open
+    date: 2027-01-01
+    category: tooling
+    ownership: external
   - repo: "Consensys-Incorporated/gnark"
     pr: 2007
     title: "fix(std/gkrapi): reject instances added after finalize"
